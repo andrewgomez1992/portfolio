@@ -1,126 +1,174 @@
 import React, { useState } from "react";
-import { FaBars, FaTimes, FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import { BsFillPersonLinesFill } from "react-icons/bs";
-import Logo from "../assets/logo.png";
+import purplehat from "../assets/purplehat.png";
+import {
+  NavbarContainer,
+  LogoContainer,
+  Menu,
+  Hamburger,
+  MobileMenu,
+  SocialIcons,
+  HamburgerIcon,
+  CloseIcon,
+} from "./styles/Navbar.styles";
 
-const Navbar = ({ menuOpen, setMenuOpen }) => {
+const Navbar = () => {
   const linkedInURL = "https://www.linkedin.com/in/andrewgomez1992";
   const githubURL = "https://github.com/andrewgomez1992";
-  const resumeURL = "https://docs.google.com/document/d/1SaiNKo1XMetDAVxoI-2XGdLZ8rt305D3rzMARIqyCLU/edit?usp=sharing";
+  const resumeURL =
+    "https://docs.google.com/document/d/1SaiNKo1XMetDAVxoI-2XGdLZ8rt305D3rzMARIqyCLU/edit?usp=sharing";
 
   const [nav, setNav] = useState(false);
-  
 
   const handleClick = () => {
     setNav(!nav);
-  }; 
+  };
+
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth", // Enables smooth scrolling
+        block: "start", // Aligns the section to the start of the viewport
+      });
+    }
+  };
 
   return (
-    <div className="fixed w-full h-[60px] flex justify-between items-center px-4 bg-[#121212] text-[#29AB87]">
-      <div className="relative pt-2 px-4 right-4">
-        <a href='/'>
-        <img href='/' src={Logo} alt="logo" style={{ width: "60px", cursor: 'pointer' }} />
-        </a>
-      </div>
+    <NavbarContainer>
+      <LogoContainer href="/">
+        <img src={purplehat} alt="purple-hat" />
+        <h1>The Coding Cowboy</h1>
+      </LogoContainer>
 
-      {/** Menu */}
-
-      <div className={"menu " + (menuOpen && "active")}>
-        <ul className="hidden md:flex font-semibold">
+      <Menu>
+        <ul>
           <li>
-            <a href="#home">Home</a>
+            {/* Prevent default behavior */}
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("home");
+              }}
+            >
+              Home
+            </a>
           </li>
           <li>
-            <a href="#about">About</a>
+            <a
+              href="#about"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("about");
+              }}
+            >
+              About
+            </a>
           </li>
           <li>
-            <a href="#skills">Skills</a>
+            <a
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("projects");
+              }}
+            >
+              Projects
+            </a>
           </li>
           <li>
-            <a href="#projects">Projects</a>
-          </li>
-          <li>
-            <a href="#contact">Contact</a>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("contact");
+              }}
+            >
+              Contact
+            </a>
           </li>
         </ul>
-      </div>
+      </Menu>
 
-      {/** Hamburger */}
-      <div
-        onClick={handleClick}
-        className="md:hidden z-10 text-[#29AB87] h-[25px] text-xl cursor-pointer"
-      >
-        {!nav ? <FaBars /> : <FaTimes />}
-      </div>
+      <Hamburger onClick={handleClick}>
+        {!nav ? <HamburgerIcon /> : <CloseIcon />}
+      </Hamburger>
 
-      {/** Mobile Menu // py-6 text-4xl */}
-      <ul
-        className={
-          !nav
-            ? "hidden"
-            : "absolute top-0 left-0 w-full h-screen bg-[#121212] flex flex-col justify-center items-center"
-        }
-      >
-        <li className='py-6 text-4xl' onClick={() => setNav(!nav)}>
-          <a href="#home">Home</a>
+      <MobileMenu isOpen={nav}>
+        <li onClick={handleClick}>
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("home");
+            }}
+          >
+            Home
+          </a>
         </li>
-        <li className='py-6 text-4xl' onClick={() => setNav(!nav)}>
-          <a href="#about">About</a>
+        <li onClick={handleClick}>
+          <a
+            href="#about"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("about");
+            }}
+          >
+            About
+          </a>
         </li>
-        <li className='py-6 text-4xl' onClick={() => setNav(!nav)}>
-          <a href="#skills">Skills</a>
+        <li onClick={handleClick}>
+          <a
+            href="#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("projects");
+            }}
+          >
+            Projects
+          </a>
         </li>
-        <li className='py-6 text-4xl' onClick={() => setNav(!nav)}>
-          <a href="#projects">Projects</a>
+        <li onClick={handleClick}>
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("contact");
+            }}
+          >
+            Contact
+          </a>
         </li>
-        <li className='py-6 text-4xl' onClick={() => setNav(!nav)}>
-          <a href="#contact">Contact</a>
-        </li>
-      </ul>
+      </MobileMenu>
 
-      {/** Social Icons */}
-
-      <div className="hidden lg:flex fixed flex-col flex-end top-[35%] left-0">
+      <SocialIcons>
         <ul>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-blue-600 rounded">
-            <a
-              onClick={() => window.open(linkedInURL, "_blank")}
-              className="flex justify-between items center w-full text-gray-300"
-              href="/"
-            >
+          <li bgColor="#0e76a8">
+            <a href="/" onClick={() => window.open(linkedInURL, "_blank")}>
               Linkedin <FaLinkedin size={30} />
             </a>
           </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#333333] rounded">
-            <a
-              onClick={() => window.open(githubURL, "_blank")}
-              className="flex justify-between items center w-full text-gray-300"
-              href='github'
-            >
+          <li bgColor="#333">
+            <a href="/" onClick={() => window.open(githubURL, "_blank")}>
               Github <FaGithub size={30} />
             </a>
           </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#6fc2b0] rounded">
-            <a
-              className="flex justify-between items center w-full text-gray-300"
-              href="mailto:drewgomez209@gmail.com"
-            >
+          <li bgColor="#6fc2b0">
+            <a href="mailto:drewgomez209@gmail.com">
               Email <HiOutlineMail size={30} />
             </a>
           </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#565f69] rounded">
-            <a
-              onClick={() => window.open(resumeURL, "_blank")}
-              className="flex justify-between items center w-full text-gray-300"
-              href="/"
-            >
+          <li bgColor="#565f69">
+            <a href="/" onClick={() => window.open(resumeURL, "_blank")}>
               Resume <BsFillPersonLinesFill size={30} />
             </a>
           </li>
         </ul>
-      </div>
-    </div>
+      </SocialIcons>
+    </NavbarContainer>
   );
 };
 
