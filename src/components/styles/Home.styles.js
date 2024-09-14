@@ -18,8 +18,6 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   justify-content: center;
   height: 100%;
-  position: relative;
-  bottom: 40px;
 `;
 
 export const IntroText = styled.p`
