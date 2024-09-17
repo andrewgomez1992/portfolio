@@ -8,8 +8,6 @@ import {
 import { FaLinkedin, FaGithub, FaTwitter, FaYoutube } from "react-icons/fa";
 import { BsFillBriefcaseFill } from "react-icons/bs";
 
-//deploy test
-
 const Footer = () => {
   return (
     <FooterContainer>
