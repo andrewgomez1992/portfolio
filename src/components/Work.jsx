@@ -23,7 +23,7 @@ const Work = () => {
     {
       title: "My Admin",
       description:
-        "Dopefolio is a successful Open-Source project that I created which has been featured on some of the biggest tech sites like CSS-Tricks, Hostinger, etc & used by thousands of developers globally.",
+        "An admin app that simplifies user and content management with an intuitive dashboard, real-time updates, and secure access controls, making admin tasks efficient and scalable",
       buttonText: "Demo",
       buttonLink: myAdminURL,
       screenContent: <img src={myadmin} alt="Project" />,
@@ -31,7 +31,7 @@ const Work = () => {
     {
       title: "Flix",
       description:
-        "This is another project that showcases advanced concepts in web development and design.",
+        "A streaming app similar to Netflix, where users can browse, stream, and discover movies and shows. It features user profiles, personalized recommendations, and seamless playback for an engaging viewing experience.",
       buttonText: "Demo",
       buttonLink: flixURL,
       screenContent: <img src={flix} alt="Project" />,
@@ -39,7 +39,7 @@ const Work = () => {
     {
       title: "Dev Space",
       description:
-        "This is another project that showcases advanced concepts in web development and design.",
+        "An app that revives the nostalgia of Myspace but tailored for developers. It’s a fun platform where coders can customize their profiles, share projects, and connect with fellow developers in a creative way.",
       buttonText: "Demo",
       buttonLink: devSpaceURL,
       screenContent: <img src={devspace} alt="Project" />,
@@ -47,7 +47,7 @@ const Work = () => {
     {
       title: "Air Travel",
       description:
-        "This is another project that showcases advanced concepts in web development and design.",
+        "Air Travel, an Airbnb-style app with a sleek, beautiful design, allowing users to book flights, explore destinations, and manage their trips effortlessly, all while enjoying an intuitive and visually appealing interface.",
       buttonText: "Demo",
       buttonLink: airTravelURL,
       screenContent: <img src={airtravel} alt="Project" />,

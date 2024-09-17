@@ -28,15 +28,16 @@ const About = () => {
           <IntroText>
             <h2>Get to know me!</h2>
             <p>
-              I'm a <span>Full Stack Web Developer</span> building and managing
-              Websites and Web Applications that lead to the success of the
-              overall product. Check out some of my work in the Projects
-              section.
+              Howdy! I’m The Coding Cowboy, wrangling bugs and lassoing code
+              into shape one commit at a time. While "cowboy coding" might have
+              a reputation for being wild and untamed, I like to think of it as
+              just a little extra flair for problem-solving in the fast lane.
             </p>
             <p>
-              I'm open to <span>Job</span> opportunities where I can contribute,
-              learn and grow. If you have a good opportunity that matches my
-              skills and experience then don't hesitate to contact me.
+              Armed with a trusty keyboard and a penchant for clean, scalable
+              code, I’m always ready to ride into the sunset of deadlines,
+              leaving a trail of sleek, efficient applications behind me. Saddle
+              up, partner—let's make something awesome!
             </p>
             <ProjectsButton>CONTACT</ProjectsButton>{" "}
             {/* Button stays in IntroText */}

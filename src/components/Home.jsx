@@ -25,9 +25,11 @@ const Home = () => {
       <ContentContainer>
         <IntroText>Hey, I'm Drew Gomez</IntroText>
         <Description>
-          A Results-Driven Web Developer specializing in creating and managing
-          Websites and Web Applications that contribute to the overall success
-          of the product.
+          As The Coding Cowboy, I specialize in building and wrangling Websites
+          and Web Applications that drive results and contribute to the success
+          of every project. With a sharp focus on clean code and functional
+          design, I make sure every line I write rides smoothly toward
+          delivering exceptional digital experiences.
         </Description>
         <ButtonWrapper>
           <ProjectsButton onClick={() => scrollToSection("projects")}>
