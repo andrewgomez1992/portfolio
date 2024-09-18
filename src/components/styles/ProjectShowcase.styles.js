@@ -70,7 +70,7 @@ export const DetailsContainer = styled.div`
 `;
 
 export const CaseStudyButton = styled.button`
-  background-color: #7843e9;
+  background-color: #0a7969;
   color: white;
   font-size: 1rem;
   padding: 10px 20px;

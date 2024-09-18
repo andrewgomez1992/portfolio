@@ -16,11 +16,12 @@ export const LogoContainer = styled.a`
   display: flex;
   align-items: center;
   position: relative;
-  padding-left: 16px;
+  right: 50px;
+  /* padding-left: 16px; */
   z-index: 9999;
 
   img {
-    width: 80px;
+    width: 200px;
     cursor: pointer;
   }
 
@@ -28,6 +29,8 @@ export const LogoContainer = styled.a`
     font-size: 1.2rem;
     font-weight: 600;
     letter-spacing: 1px;
+    position: relative;
+    right: 50px;
 
     @media (max-width: 992px) {
       display: none;
@@ -56,7 +59,7 @@ export const Menu = styled.div`
         text-decoration: none;
 
         &:hover {
-          color: #7843e9; // theme needed
+          color: #097969; // theme needed
         }
       }
     }
@@ -103,7 +106,7 @@ export const MobileMenu = styled.ul`
       text-decoration: none;
 
       &:hover {
-        color: #7843e9;
+        color: #0a7969;
       }
     }
   }
@@ -152,9 +155,9 @@ export const SocialIcons = styled.div`
 `;
 
 export const HamburgerIcon = styled(FaBars)`
-  color: #7843e9;
+  color: #097969;
 `;
 
 export const CloseIcon = styled(FaTimes)`
-  color: #7843e9;
+  color: #097969;
 `;

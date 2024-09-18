@@ -1,13 +1,33 @@
 import styled from "styled-components";
+import diamonds from "../../assets/diamonds.webp";
 
 export const HomeContainer = styled.div`
   width: 100%;
   height: 100vh;
   background-color: #f2f2f2; // theme needed
+  position: relative;
 
   @media (max-width: 576px) {
     height: 90vh;
   }
+
+  // Adding a background image with reduced opacity using ::before pseudo-element
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url(${diamonds}) no-repeat center center;
+    background-size: cover;
+    opacity: 0.2; // Set the opacity of the image only
+    z-index: 0; // Keep it behind the content
+    pointer-events: none; // Ensure the background doesn't interfere with content interaction
+  }
+
+  // Ensure child content appears above the background
+  z-index: 1;
 `;
 
 export const ContentContainer = styled.div`
@@ -18,6 +38,8 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   justify-content: center;
   height: 100%;
+  position: relative; // Ensures it's above the background
+  z-index: 1; // Ensures content is visible above the background image
 `;
 
 export const IntroText = styled.p`
@@ -83,7 +105,7 @@ export const ProjectsButton = styled.a`
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease;
-  background-color: #7843e9; // theme needed
+  background-color: #097969; // theme needed
   letter-spacing: 1px;
 
   &:hover {

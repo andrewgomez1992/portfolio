@@ -53,7 +53,7 @@ export const Title = styled.div`
       width: 30%;
 
       height: 4px;
-      background-color: #7843e9;
+      background-color: #0a7969; // theme needed
       border-radius: 10px;
     }
   }

@@ -61,7 +61,7 @@ export const SocialIcons = styled.div`
     transition: color 0.3s ease;
 
     &:hover {
-      color: #7843e9;
+      color: #0a7969;
     }
   }
 
@@ -80,7 +80,7 @@ export const FooterBottom = styled.div`
   }
 
   a {
-    color: #7843e9;
+    color: #0a7969;
     text-decoration: none;
 
     &:hover {
