@@ -81,7 +81,7 @@ export const IntroText = styled.div`
   h2 {
     font-size: 1.5rem;
     font-weight: bold;
-    margin-bottom: 30px;
+    margin-bottom: 15px;
   }
 
   p {

@@ -72,7 +72,7 @@ export const FormHeader = styled.div`
 `;
 
 export const Input = styled.input`
-  background-color: #eae8e8;
+  background-color: #fafafa;
   padding: 10px;
   border-radius: 4px;
   margin-top: 10px;
@@ -80,7 +80,7 @@ export const Input = styled.input`
 `;
 
 export const TextArea = styled.textarea`
-  background-color: #eae8e8;
+  background-color: #fafafa;
   padding: 10px;
   border-radius: 4px;
 `;

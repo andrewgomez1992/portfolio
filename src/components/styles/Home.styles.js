@@ -46,7 +46,7 @@ export const IntroText = styled.p`
   font-family: "Lato", sans-serif;
   font-weight: 900;
   font-style: normal;
-  font-size: 4rem;
+  font-size: 3rem;
   text-transform: uppercase;
   letter-spacing: 3px;
   text-align: center;
@@ -65,7 +65,7 @@ export const IntroText = styled.p`
   }
 
   @media (max-width: 576px) {
-    font-size: 2.6rem;
+    font-size: 2.3rem;
   }
 
   @media (max-width: 400px) {
@@ -75,7 +75,7 @@ export const IntroText = styled.p`
 
 export const Description = styled.p`
   font-family: "Lato", sans-serif;
-  font-size: 1.1rem;
+  font-size: 1rem;
   /* letter-spacing: 3px; */
   line-height: 2rem;
   padding-top: 1.5rem;
