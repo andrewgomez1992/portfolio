@@ -13,27 +13,18 @@ import {
   HamburgerIcon,
   CloseIcon,
 } from "./styles/Navbar.styles";
+import { scrollToSection } from "../util/scrollToSection";
 
 const Navbar = () => {
   const linkedInURL = "https://www.linkedin.com/in/andrewgomez1992";
   const githubURL = "https://github.com/andrewgomez1992";
   const resumeURL =
-    "https://docs.google.com/document/d/1SaiNKo1XMetDAVxoI-2XGdLZ8rt305D3rzMARIqyCLU/edit?usp=sharing";
+    "https://drive.google.com/file/d/1loyZohxeVkb8Bt5GixBK9ISSiObjWMcA/view?usp=sharing";
 
   const [nav, setNav] = useState(false);
 
   const handleClick = () => {
     setNav(!nav);
-  };
-
-  const scrollToSection = (id) => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth", // Enables smooth scrolling
-        block: "start", // Aligns the section to the start of the viewport
-      });
-    }
   };
 
   return (

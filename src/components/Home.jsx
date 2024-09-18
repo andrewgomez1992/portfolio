@@ -8,18 +8,9 @@ import {
   ButtonWrapper,
   ProjectsButton,
 } from "./styles/Home.styles";
+import { scrollToSection } from "../util/scrollToSection";
 
 const Home = () => {
-  const scrollToSection = (id) => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth", // Enables smooth scrolling
-        block: "start", // Aligns the section to the start of the viewport
-      });
-    }
-  };
-
   return (
     <HomeContainer id="home">
       <ContentContainer>

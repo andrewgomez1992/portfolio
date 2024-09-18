@@ -10,6 +10,8 @@ import {
   SkillsList,
 } from "./styles/About.styles";
 import { ProjectsButton } from "./styles/Home.styles";
+import { HiArrowNarrowRight } from "react-icons/hi";
+import { scrollToSection } from "../util/scrollToSection";
 
 const About = () => {
   return (
@@ -39,20 +41,33 @@ const About = () => {
               leaving a trail of sleek, efficient applications behind me. Saddle
               up, partner—let's make something awesome!
             </p>
-            <ProjectsButton>CONTACT</ProjectsButton>{" "}
+            <ProjectsButton onClick={() => scrollToSection("contact")}>
+              CONTACT
+              <span className="arrow-icon">
+                <HiArrowNarrowRight />
+              </span>
+            </ProjectsButton>
             {/* Button stays in IntroText */}
           </IntroText>
           <SkillsContainer>
             <h3>My Skills</h3>
             <SkillsList>
-              <span>HTML</span>
-              <span>CSS</span>
               <span>JavaScript</span>
               <span>React</span>
+              <span>Redux</span>
               <span>Node Js</span>
+              <span>Express</span>
+              <span>SQL</span>
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>Jest</span>
               <span>GIT</span>
               <span>Github</span>
               <span>Responsive Design</span>
+              <span>Communication</span>
+              <span>Critical Thinking</span>
+              <span>Debugging</span>
+              <span>Emotional Intelligence</span>
             </SkillsList>
           </SkillsContainer>
         </ContentGrid>

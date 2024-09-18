@@ -80,6 +80,6 @@ export const CaseStudyButton = styled.button`
   transition: background-color 0.3s ease;
 
   &:hover {
-    background-color: #602bc1;
+    background-color: #0a7969;
   }
 `;
