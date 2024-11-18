@@ -2,7 +2,7 @@ import React from "react";
 import { WorkContainer, WorkWrapper } from "./styles/Work.styles";
 
 import airtravel from "../assets/airtravel.png";
-import devspace from "../assets/devspace.png";
+import threejs from "../assets/threejs.png";
 import flix from "../assets/flix.png";
 import myadmin from "../assets/myadmin.png";
 import { HeaderContainer, Title } from "./styles/About.styles";
@@ -12,7 +12,7 @@ const Work = () => {
   const flixURL = "https://flix-react-js-tailwind.vercel.app/";
   const airTravelURL = "https://airtravel-indol.vercel.app/#top";
   const myAdminURL = "https://myadmin-nine.vercel.app/";
-  const devSpaceURL = "https://dev-space-nine.vercel.app/";
+  const threejsShirtUrl = "https://threejs-tshirt-ai-2tx6.vercel.app";
 
   // const devspaceCode = "https://github.com/andrewgomez1992/devSpace";
   // const airtravelCode = "https://github.com/andrewgomez1992/airtravel";
@@ -37,12 +37,12 @@ const Work = () => {
       screenContent: <img src={flix} alt="Project" />,
     },
     {
-      title: "Dev Space",
+      title: "T-Shirt Customizer",
       description:
-        "An app that revives the nostalgia of Myspace but tailored for developers. It’s a fun platform where coders can customize their profiles, share projects, and connect with fellow developers in a creative way.",
+        "App app that uses three js to display a t-shirt that you can customize by uploading logos.",
       buttonText: "Demo",
-      buttonLink: devSpaceURL,
-      screenContent: <img src={devspace} alt="Project" />,
+      buttonLink: threejsShirtUrl,
+      screenContent: <img src={threejs} alt="Project" />,
     },
     {
       title: "Air Travel",
