@@ -42,7 +42,7 @@ export const ContentContainer = styled.div`
   z-index: 1; // Ensures content is visible above the background image
 `;
 
-export const IntroText = styled.p`
+export const IntroText = styled.div`
   font-family: "Lato", sans-serif;
   font-weight: 900;
   font-style: normal;

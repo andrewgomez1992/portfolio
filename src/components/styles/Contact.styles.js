@@ -11,13 +11,12 @@ export const ContactContainer = styled.div`
   align-items: center;
   padding: 4px;
   scroll-margin-top: 40px;
-  position: relative; // For layering background
+  position: relative;
 
   @media (max-width: 768px) {
     scroll-margin-top: 60px;
   }
 
-  // Adding diamond background with reduced opacity using the ::before pseudo-element
   &::before {
     content: "";
     position: absolute;
@@ -27,12 +26,11 @@ export const ContactContainer = styled.div`
     height: 100%;
     background: url(${diamonds}) no-repeat center center;
     background-size: cover;
-    opacity: 0.2; // Adjust the opacity as needed
-    z-index: 0; // Keep background behind the content
-    pointer-events: none; // Ensure background doesn't block interaction
+    opacity: 0.2;
+    z-index: 0;
+    pointer-events: none;
   }
 
-  // Ensures child content appears above the background
   z-index: 1;
 `;
 
@@ -46,49 +44,45 @@ export const Form = styled.form`
   box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
   padding: 30px;
   background-color: #fff;
-  position: relative; // To ensure it's above the background
-  z-index: 1; // Ensures form is above the background
-`;
-export const FormHeader = styled.div`
-  margin-bottom: 20px;
-
-  p {
-    /* font-size: 4rem; */
-    font-weight: bold;
-    display: inline-block;
-    border-bottom: 4px solid #29ab87;
-    color: #bdbdbd;
-  }
-
-  .description {
-    color: #bdbdbd;
-    font-weight: 600;
-    padding-top: 10px;
-
-    span {
-      color: #29ab87;
-    }
-  }
+  position: relative;
+  z-index: 1;
 `;
 
 export const Input = styled.input`
-  background-color: #fafafa;
+  background-color: #f0f0f0;
   padding: 10px;
   border-radius: 4px;
   margin-top: 10px;
   margin-bottom: 10px;
+  border: 1px solid #dcdcdc;
+  font-size: 1rem;
+
+  &:focus {
+    outline: none;
+    border-color: #0a7969;
+    box-shadow: 0 0 3px rgba(10, 121, 105, 0.5);
+  }
 `;
 
 export const TextArea = styled.textarea`
-  background-color: #fafafa;
+  background-color: #f0f0f0;
   padding: 10px;
   border-radius: 4px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #dcdcdc;
+  font-size: 1rem;
+
+  &:focus {
+    outline: none;
+    border-color: #0a7969;
+    box-shadow: 0 0 3px rgba(10, 121, 105, 0.5);
+  }
 `;
 
 export const SubmitButton = styled.button`
   color: #fff;
   font-weight: 600;
-  /* border: 2px solid #29ab87; */
   padding: 10px;
   width: 160px;
   margin: 40px auto 20px;
@@ -97,11 +91,11 @@ export const SubmitButton = styled.button`
   align-items: center;
   border-radius: 4px;
   cursor: pointer;
-  background-color: #0a7969; // theme needed
+  background-color: #0a7969;
+  border: 2px solid transparent;
 
   &:hover {
-    background-color: #0a7969;
-    color: #fff;
-    border-color: #0a7969;
+    background-color: #097969;
+    border-color: #097969;
   }
 `;

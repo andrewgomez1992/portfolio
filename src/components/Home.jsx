@@ -9,12 +9,15 @@ import {
   ProjectsButton,
 } from "./styles/Home.styles";
 import { scrollToSection } from "../util/scrollToSection";
+import DynamicGreeting from "../util/dynamicGreeting";
 
 const Home = () => {
   return (
     <HomeContainer id="home">
       <ContentContainer>
-        <IntroText>Hey, I'm Drew Gomez</IntroText>
+        <IntroText>
+          <DynamicGreeting />
+        </IntroText>
         <Description>
           As The Coding Cowboy, I specialize in building and wrangling Websites
           and Web Applications that drive results and contribute to the success

@@ -30,14 +30,13 @@ const Navbar = () => {
   return (
     <NavbarContainer>
       <LogoContainer href="/">
-        <img src={greenhat} alt="purple-hat" />
+        <img src={greenhat} alt="green-hat-logo" />
         <h1>The Coding Cowboy</h1>
       </LogoContainer>
 
       <Menu>
         <ul>
           <li>
-            {/* Prevent default behavior */}
             <a
               href="#home"
               onClick={(e) => {
@@ -88,7 +87,7 @@ const Navbar = () => {
         {!nav ? <HamburgerIcon /> : <CloseIcon />}
       </Hamburger>
 
-      <MobileMenu isOpen={nav}>
+      <MobileMenu $isOpen={nav}>
         <li onClick={handleClick}>
           <a
             href="#home"
@@ -137,22 +136,22 @@ const Navbar = () => {
 
       <SocialIcons>
         <ul>
-          <li bgColor="#0e76a8">
+          <li>
             <a href="/" onClick={() => window.open(linkedInURL, "_blank")}>
               Linkedin <FaLinkedin size={30} />
             </a>
           </li>
-          <li bgColor="#333">
+          <li>
             <a href="/" onClick={() => window.open(githubURL, "_blank")}>
               Github <FaGithub size={30} />
             </a>
           </li>
-          <li bgColor="#6fc2b0">
+          <li>
             <a href="mailto:drewgomez209@gmail.com">
               Email <HiOutlineMail size={30} />
             </a>
           </li>
-          <li bgColor="#565f69">
+          <li>
             <a href="/" onClick={() => window.open(resumeURL, "_blank")}>
               Resume <BsFillPersonLinesFill size={30} />
             </a>
