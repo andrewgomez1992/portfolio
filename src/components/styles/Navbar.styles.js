@@ -15,15 +15,22 @@ export const NavbarContainer = styled.div`
 export const LogoContainer = styled.a`
   display: flex;
   align-items: center;
+  margin: 0;
+  padding: 0;
+
   img {
     width: 200px;
     cursor: pointer;
+    position: relative;
+    right: 50px;
   }
 
   h1 {
     font-size: 1.2rem;
     font-weight: 600;
     letter-spacing: 1px;
+    position: relative;
+    right: 95px;
 
     @media (max-width: 992px) {
       display: none;
