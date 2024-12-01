@@ -31,8 +31,8 @@ export const ImageContainer = styled.div`
 export const ScreenOverlay = styled.div`
   position: absolute;
   top: 17%;
-  left: 16%;
-  width: 68%;
+  left: 15.3%;
+  width: 69.2%;
   height: 67%;
   display: flex;
   justify-content: center;
@@ -43,7 +43,7 @@ export const ScreenOverlay = styled.div`
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    /* object-fit: cover; */
   }
 `;
 

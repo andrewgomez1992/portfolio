@@ -47,7 +47,7 @@ export const IntroText = styled.div`
   font-weight: 900;
   font-style: normal;
   font-size: 3rem;
-  text-transform: uppercase;
+  /* text-transform: uppercase; */
   letter-spacing: 3px;
   text-align: center;
 

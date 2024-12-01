@@ -10,7 +10,7 @@ const DynamicGreeting = () => {
       ? "Good Afternoon"
       : "Good Evening";
 
-  return <h1>{greeting}, I'M DREW GOMEZ</h1>;
+  return <h1>{greeting}, I'm Drew Gomez</h1>;
 };
 
 export default DynamicGreeting;

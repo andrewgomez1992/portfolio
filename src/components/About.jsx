@@ -30,16 +30,16 @@ const About = () => {
           <IntroText>
             <h2>Get to know me!</h2>
             <p>
-              Howdy! I’m The Coding Cowboy, wrangling bugs and lassoing code
-              into shape one commit at a time. While "cowboy coding" might have
-              a reputation for being wild and untamed, I like to think of it as
-              just a little extra flair for problem-solving in the fast lane.
+              Wrangling bugs and lassoing code into shape one commit at a time.
+              While "cowboy coding" might have a reputation for being wild and
+              untamed, I like to think of it as just a little extra flair for
+              problem-solving in the fast lane.
             </p>
             <p>
               Armed with a trusty keyboard and a penchant for clean, scalable
               code, I’m always ready to ride into the sunset of deadlines,
               leaving a trail of sleek, efficient applications behind me. Saddle
-              up, partner—let's make something awesome!
+              up, let's make something awesome!
             </p>
             <ProjectsButton onClick={() => scrollToSection("contact")}>
               CONTACT
@@ -67,7 +67,6 @@ const About = () => {
               <span>Communication</span>
               <span>Critical Thinking</span>
               <span>Debugging</span>
-              <span>Emotional Intelligence</span>
             </SkillsList>
           </SkillsContainer>
         </ContentGrid>

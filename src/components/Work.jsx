@@ -4,53 +4,50 @@ import { WorkContainer, WorkWrapper } from "./styles/Work.styles";
 import airtravel from "../assets/airtravel.png";
 import threejs from "../assets/threejs.png";
 import flix from "../assets/flix.png";
-import myadmin from "../assets/myadmin.png";
+import airtravelmobile from "../assets/airtravelmobile.png";
+import flixmobile from "../assets/flixmobile.png";
+import planeatrepeat from "../assets/planeatrepeat.png";
+import mobilethreejs from "../assets/mobilethreejs.png";
 import { HeaderContainer, Title } from "./styles/About.styles";
 import ProjectShowcase from "./ProjectShowcase";
 
 const Work = () => {
-  const flixURL = "https://flix-react-js-tailwind.vercel.app/";
-  const airTravelURL = "https://airtravel-indol.vercel.app/#top";
-  const myAdminURL = "https://myadmin-nine.vercel.app/";
-  const threejsShirtUrl = "https://threejs-tshirt-ai-2tx6.vercel.app";
-
-  // const devspaceCode = "https://github.com/andrewgomez1992/devSpace";
-  // const airtravelCode = "https://github.com/andrewgomez1992/airtravel";
-  // const flixCode = "https://github.com/andrewgomez1992/flix-react-js-tailwind";
-  // const myadminCode = "https://github.com/andrewgomez1992/myadmin";
-
   const projectList = [
     {
-      title: "My Admin",
+      title: "Plan. Eat. Repeat.",
       description:
-        "An admin app that simplifies user and content management with an intuitive dashboard, real-time updates, and secure access controls, making admin tasks efficient and scalable",
-      buttonText: "Demo",
-      buttonLink: myAdminURL,
-      screenContent: <img src={myadmin} alt="Project" />,
+        "Plan Eat Repeat is a full-stack meal planning app built with React, Node.js, and Auth0, leveraging AWS S3 for image storage, a relational database for real-time meal planning and recipe management, and Redux for state management, offering features like a cookbook, chef assignments, calendar integration, and dietary preference customization.",
+      buttonText: "Coming Soon",
+      buttonLink: "https://myadmin-nine.vercel.app/",
+      screenContent: <img src={planeatrepeat} alt="Project" />,
+      mobileImage: airtravelmobile,
     },
     {
       title: "Flix",
       description:
         "A streaming app similar to Netflix, where users can browse, stream, and discover movies and shows. It features user profiles, personalized recommendations, and seamless playback for an engaging viewing experience.",
       buttonText: "Demo",
-      buttonLink: flixURL,
+      buttonLink: "https://flix-react-js-tailwind.vercel.app/",
       screenContent: <img src={flix} alt="Project" />,
+      mobileImage: flixmobile,
     },
     {
       title: "T-Shirt Customizer",
       description:
-        "App app that uses three js to display a t-shirt that you can customize by uploading logos.",
+        "An app that uses three.js to display a customizable t-shirt by uploading logos.",
       buttonText: "Demo",
-      buttonLink: threejsShirtUrl,
+      buttonLink: "https://threejs-tshirt-ai-2tx6.vercel.app",
       screenContent: <img src={threejs} alt="Project" />,
+      mobileImage: mobilethreejs,
     },
     {
       title: "Air Travel",
       description:
-        "Air Travel, an Airbnb-style app with a sleek, beautiful design, allowing users to book flights, explore destinations, and manage their trips effortlessly, all while enjoying an intuitive and visually appealing interface.",
+        "Air Travel, an Airbnb-style app with a sleek design, allowing users to book flights, explore destinations, and manage trips effortlessly with an intuitive interface.",
       buttonText: "Demo",
-      buttonLink: airTravelURL,
+      buttonLink: "https://airtravel-indol.vercel.app/#top",
       screenContent: <img src={airtravel} alt="Project" />,
+      mobileImage: airtravelmobile,
     },
   ];
 
@@ -75,6 +72,7 @@ const Work = () => {
               buttonText={project.buttonText}
               buttonLink={project.buttonLink}
               screenContent={project.screenContent}
+              mobileImage={project.mobileImage}
             />
           ))}
         </div>
