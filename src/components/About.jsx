@@ -57,6 +57,7 @@ const About = () => {
               <span>Redux</span>
               <span>Node Js</span>
               <span>Express</span>
+              <span>AWS</span>
               <span>SQL</span>
               <span>HTML</span>
               <span>CSS</span>
