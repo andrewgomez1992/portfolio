@@ -3,7 +3,8 @@ import { WorkContainer, WorkWrapper } from "./styles/Work.styles";
 
 import novaai from "../assets/novaai.png";
 import threejs from "../assets/threejs.png";
-import flix from "../assets/flix.png";
+// import flix from "../assets/flix.png";
+import vanish from "../assets/vanishcandles.png";
 // import airtravelmobile from "../assets/airtravelmobile.png";
 // import flixmobile from "../assets/flixmobile.png";
 import planeatrepeat from "../assets/planeatrepeat.png";
@@ -23,6 +24,15 @@ const Work = () => {
       // mobileImage: airtravelmobile,
     },
     {
+      title: "Vanish Candles",
+      description:
+        "Vanish Candles combines 100% organic soy wax with a thoughtfully designed, sleek online storefront powered by Vite, React, and Framer Motion. The modern platform showcases the handmade elegance of each candle while delivering a seamless and visually stunning shopping experience.",
+      buttonText: "Coming Soon",
+      buttonLink: "https://vanish-candles.vercel.app/",
+      screenContent: <img src={vanish} alt="Project" />,
+      // mobileImage: flixmobile,
+    },
+    {
       title: "Nova AI",
       description:
         "Nova AI is a conversational AI chat application rebuilt using React, Vite, and Google’s Generative AI library. It features an intuitive interface with support for data visualization through Highcharts, responsive design elements, and dynamic interactions, providing an engaging and efficient way to interact with AI.",
@@ -30,15 +40,6 @@ const Work = () => {
       buttonLink: "https://deployed-ari-ai.vercel.app/",
       screenContent: <img src={novaai} alt="Project" />,
       // mobileImage: airtravelmobile,
-    },
-    {
-      title: "Flix",
-      description:
-        "A streaming app similar to Netflix, where users can browse, stream, and discover movies and shows. It features user profiles, personalized recommendations, and seamless playback for an engaging viewing experience.",
-      buttonText: "Demo",
-      buttonLink: "https://flix-react-js-tailwind.vercel.app/",
-      screenContent: <img src={flix} alt="Project" />,
-      // mobileImage: flixmobile,
     },
     {
       title: "T-Shirt Customizer",

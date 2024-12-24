@@ -105,7 +105,7 @@ export const ProjectsButton = styled.a`
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease;
-  background-color: #097969; // theme needed
+  background-color: #000000; // theme needed
   letter-spacing: 1px;
 
   &:hover {

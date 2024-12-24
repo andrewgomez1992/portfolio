@@ -60,7 +60,7 @@ export const Menu = styled.div`
         text-decoration: none;
 
         &:hover {
-          color: #097969;
+          color: #000000;
         }
       }
     }
@@ -153,9 +153,9 @@ export const SocialIcons = styled.div`
 `;
 
 export const HamburgerIcon = styled(FaBars)`
-  color: #097969;
+  color: #000000;
 `;
 
 export const CloseIcon = styled(FaTimes)`
-  color: #097969;
+  color: #000000;
 `;

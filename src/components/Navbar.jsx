@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import { BsFillPersonLinesFill } from "react-icons/bs";
-import greenhat from "../assets/greenhat.png";
+import blackhat from "../assets/cowboyvector.png";
 import {
   NavbarContainer,
   LogoContainer,
@@ -30,7 +30,7 @@ const Navbar = () => {
   return (
     <NavbarContainer>
       <LogoContainer href="/">
-        <img src={greenhat} alt="green-hat-logo" />
+        <img src={blackhat} alt="black-hat-logo" />
         <h1>The Coding Cowboy</h1>
       </LogoContainer>
 

@@ -5,8 +5,12 @@ import {
   SocialIcons,
   FooterBottom,
 } from "./styles/Footer.styles";
-import { FaLinkedin, FaGithub, FaTwitter, FaYoutube } from "react-icons/fa";
-import { BsFillBriefcaseFill } from "react-icons/bs";
+import {
+  FaLinkedin,
+  FaGithub,
+  // FaTwitter, FaYoutube
+} from "react-icons/fa";
+// import { BsFillBriefcaseFill } from "react-icons/bs";
 
 const Footer = () => {
   return (
@@ -24,40 +28,36 @@ const Footer = () => {
           <h3>SOCIAL</h3>
           <SocialIcons>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/andrewgomez1992/"
               target="_blank"
               rel="noopener noreferrer"
             >
               <FaLinkedin size={30} />
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/andrewgomez1992"
               target="_blank"
               rel="noopener noreferrer"
             >
               <FaGithub size={30} />
             </a>
-            <a
+            {/* <a
               href="https://twitter.com"
               target="_blank"
               rel="noopener noreferrer"
             >
               <FaTwitter size={30} />
-            </a>
-            <a
+            </a> */}
+            {/* <a
               href="https://youtube.com"
               target="_blank"
               rel="noopener noreferrer"
             >
               <FaYoutube size={30} />
-            </a>
-            <a
-              href="https://portfolio.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            </a> */}
+            {/* <a href="drew-gomez.com" target="_blank" rel="noopener noreferrer">
               <BsFillBriefcaseFill size={30} />
-            </a>
+            </a> */}
           </SocialIcons>
         </div>
       </FooterContent>

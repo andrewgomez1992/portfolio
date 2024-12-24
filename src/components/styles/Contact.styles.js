@@ -41,6 +41,7 @@ export const Form = styled.form`
   width: 100%;
   border-radius: 4px;
   margin-top: 20px;
+  margin-bottom: 40px;
   box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
   padding: 30px;
   background-color: #fff;
@@ -91,11 +92,11 @@ export const SubmitButton = styled.button`
   align-items: center;
   border-radius: 4px;
   cursor: pointer;
-  background-color: #0a7969;
+  background-color: #000000;
   border: 2px solid transparent;
 
   &:hover {
-    background-color: #097969;
-    border-color: #097969;
+    background-color: #333333;
+    border-color: #333333;
   }
 `;

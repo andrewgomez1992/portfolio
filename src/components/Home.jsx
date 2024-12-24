@@ -19,11 +19,9 @@ const Home = () => {
           <DynamicGreeting />
         </IntroText>
         <Description>
-          I specialize in building and wrangling Websites and Web Applications
-          that drive results and contribute to the success of every project.
-          With a sharp focus on clean code and functional design, I make sure
-          every line I write rides smoothly toward delivering exceptional
-          digital experiences.
+          I craft websites and apps that solve problems, deliver results, and
+          create seamless, impactful experiences. Let’s build something
+          exceptional.
         </Description>
         <ButtonWrapper>
           <ProjectsButton onClick={() => scrollToSection("projects")}>

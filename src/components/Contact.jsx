@@ -41,7 +41,7 @@ const Contact = () => {
         <TextArea
           placeholder="Message"
           name="message"
-          rows="10"
+          rows="6"
           autoComplete="off"
           required
         ></TextArea>

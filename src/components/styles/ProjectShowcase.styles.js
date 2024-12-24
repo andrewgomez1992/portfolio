@@ -70,7 +70,7 @@ export const DetailsContainer = styled.div`
 `;
 
 export const CaseStudyButton = styled.button`
-  background-color: #0a7969;
+  background-color: #000000;
   color: white;
   font-size: 1rem;
   padding: 10px 20px;
@@ -80,6 +80,6 @@ export const CaseStudyButton = styled.button`
   transition: background-color 0.3s ease;
 
   &:hover {
-    background-color: #0a7969;
+    background-color: #333333;
   }
 `;
