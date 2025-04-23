@@ -5,12 +5,7 @@ import {
   SocialIcons,
   FooterBottom,
 } from "./styles/Footer.styles";
-import {
-  FaLinkedin,
-  FaGithub,
-  // FaTwitter, FaYoutube
-} from "react-icons/fa";
-// import { BsFillBriefcaseFill } from "react-icons/bs";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
 
 const Footer = () => {
   return (
@@ -41,23 +36,6 @@ const Footer = () => {
             >
               <FaGithub size={30} />
             </a>
-            {/* <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaTwitter size={30} />
-            </a> */}
-            {/* <a
-              href="https://youtube.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaYoutube size={30} />
-            </a> */}
-            {/* <a href="drew-gomez.com" target="_blank" rel="noopener noreferrer">
-              <BsFillBriefcaseFill size={30} />
-            </a> */}
           </SocialIcons>
         </div>
       </FooterContent>
