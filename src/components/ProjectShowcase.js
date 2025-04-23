@@ -13,15 +13,13 @@ const ProjectShowcase = ({
   projectDescription,
   buttonText,
   buttonLink,
-  screenContent, // New prop for the content over the laptop screen
+  screenContent,
 }) => {
   return (
     <ShowcaseContainer>
       <ImageContainer>
         <img src={laptopImage} alt="Laptop showcasing project" />
-        <ScreenOverlay>
-          {screenContent} {/* Render content on the laptop screen */}
-        </ScreenOverlay>
+        <ScreenOverlay>{screenContent}</ScreenOverlay>
       </ImageContainer>
       <DetailsContainer>
         <h3>{projectTitle}</h3>
