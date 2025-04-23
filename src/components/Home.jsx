@@ -11,6 +11,7 @@ import {
 import { scrollToSection } from "../util/scrollToSection";
 import DynamicGreeting from "../util/dynamicGreeting";
 
+// introduce welcome modal
 const Home = () => {
   return (
     <HomeContainer id="home">
