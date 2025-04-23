@@ -5,7 +5,6 @@ export const AboutContainer = styled.div`
   background-color: #fafafa;
   color: #121212;
   padding: 20px;
-  /* margin-top: 2rem; */
 `;
 
 export const InnerContainer = styled.div`
@@ -104,7 +103,7 @@ export const IntroText = styled.div`
   }
 
   button {
-    margin-top: 20px; /* Add space between text and button */
+    margin-top: 20px;
     width: 160px;
   }
 `;

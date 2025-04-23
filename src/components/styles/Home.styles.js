@@ -26,7 +26,6 @@ export const HomeContainer = styled.div`
     pointer-events: none; // Ensure the background doesn't interfere with content interaction
   }
 
-  // Ensure child content appears above the background
   z-index: 1;
 `;
 
@@ -38,8 +37,8 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   justify-content: center;
   height: 100%;
-  position: relative; // Ensures it's above the background
-  z-index: 1; // Ensures content is visible above the background image
+  position: relative;
+  z-index: 1;
 `;
 
 export const IntroText = styled.div`
@@ -47,11 +46,9 @@ export const IntroText = styled.div`
   font-weight: 900;
   font-style: normal;
   font-size: 3rem;
-  /* text-transform: uppercase; */
   letter-spacing: 3px;
   text-align: center;
 
-  /* Make the font size smaller as the screen width decreases */
   @media (max-width: 1200px) {
     font-size: 3.5rem;
   }
@@ -76,7 +73,6 @@ export const IntroText = styled.div`
 export const Description = styled.p`
   font-family: "Lato", sans-serif;
   font-size: 1rem;
-  /* letter-spacing: 3px; */
   line-height: 2rem;
   padding-top: 1.5rem;
   padding-bottom: 1rem;
@@ -109,12 +105,10 @@ export const ProjectsButton = styled.a`
   letter-spacing: 1px;
 
   &:hover {
-    /* background-color: #29ab87; */
     color: #fff;
     cursor: pointer;
-    /* border-color: #29ab87; */
-    transform: translateY(-3px); /* Moves the button up by 3px */
-    transition: transform 0.3s ease; /* Smooth transition */
+    transform: translateY(-3px);
+    transition: transform 0.3s ease;
   }
 
   .arrow-icon {

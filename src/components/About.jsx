@@ -47,7 +47,6 @@ const About = () => {
                 <HiArrowNarrowRight />
               </span>
             </ProjectsButton>
-            {/* Button stays in IntroText */}
           </IntroText>
           <SkillsContainer>
             <h3>My Skills</h3>
