@@ -19,7 +19,7 @@ const Work = () => {
       description:
         "Plan Eat Repeat is a full-stack meal planning app built with React, Node.js, and Auth0, leveraging AWS S3 for image storage, a relational database for real-time meal planning and recipe management, and Redux for state management, offering features like a cookbook, chef assignments, calendar integration, and dietary preference customization.",
       buttonText: "Coming Soon",
-      buttonLink: "https://myadmin-nine.vercel.app/",
+      buttonLink: "",
       screenContent: <img src={planeatrepeat} alt="Project" />,
       // mobileImage: airtravelmobile,
     },
