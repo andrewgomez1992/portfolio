@@ -29,8 +29,8 @@ const Navbar = () => {
   return (
     <NavbarContainer>
       <LogoContainer href="/">
-        <img src={blackhat} alt="black-hat-logo" />
-        <h1>The Coding Cowboy</h1>
+        <img src={blackhat} alt="Drew Gomez logo" />
+        <h1>Drew Gomez</h1>
       </LogoContainer>
 
       <Menu>
