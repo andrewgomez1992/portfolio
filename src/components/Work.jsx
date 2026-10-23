@@ -1,13 +1,13 @@
 import React from "react";
 import { WorkContainer, WorkWrapper } from "./styles/Work.styles";
 
-import novaai from "../assets/novaai.png";
-import threejs from "../assets/threejs.png";
 // import flix from "../assets/flix.png";
 import vanish from "../assets/vanishcandles.png";
+import fieldvoice from "../assets/fieldvoice.png";
+import nodeforge from "../assets/nodeforge.png";
+import thryvFlow from "../assets/thryv-flow.png";
 // import airtravelmobile from "../assets/airtravelmobile.png";
 // import flixmobile from "../assets/flixmobile.png";
-import planeatrepeat from "../assets/planeatrepeat.png";
 // import mobilethreejs from "../assets/mobilethreejs.png";
 import { HeaderContainer, Title } from "./styles/About.styles";
 import ProjectShowcase from "./ProjectShowcase";
@@ -21,76 +21,31 @@ const Work = () => {
       buttonText: "Professional Work",
       buttonLink: "",
       screenContent: (
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "8%",
-            background: "#0d1117",
-            color: "#e6edf3",
-            fontFamily: "monospace",
-            fontSize: "clamp(8px, 1.4vw, 14px)",
-            lineHeight: 1.6,
-            textAlign: "left",
-          }}
-        >
-          <span style={{ color: "#8b949e" }}>{"// free-trial flow"}</span>
-          <span style={{ color: "#79c0ff" }}>{"React checkout"}</span>
-          <span>{"  → Node.js trial service"}</span>
-          <span>{"  → Recurly subscription"}</span>
-          <span style={{ color: "#7ee787" }}>{"  → trial-to-paid ✓"}</span>
-        </div>
+        <img
+          src={thryvFlow}
+          alt="Free-trial checkout architecture: React, Node.js, SQL, Recurly"
+        />
       ),
     },
     {
-      title: "Regex Simplifier",
+      title: "The Node Forge: 3 Published NPM Packages",
       description:
-        "A published open-source NPM package that explains, builds and tests regular expressions in plain English. Fully typed TypeScript API with comprehensive Jest test coverage, input validation and Docusaurus documentation.",
+        "Three open-source TypeScript packages I built and published to NPM: Regex Simplifier (explains, builds and tests regular expressions in plain English), URL Shortener (custom aliases and expiry with Redis), and Loader Kit (spinners, progress bars and dots). Each has a fully typed API, Jest test coverage, CI with GitHub Actions and Docusaurus documentation.",
       buttonText: "View on NPM",
-      buttonLink:
-        "https://www.npmjs.com/package/@the-node-forge/regex-simplifier",
-      codeLink: "https://github.com/The-Node-Forge/regex-simplifier",
+      buttonLink: "https://www.npmjs.com/org/the-node-forge",
+      codeLink: "https://github.com/The-Node-Forge",
       screenContent: (
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "8%",
-            background: "#0d1117",
-            color: "#e6edf3",
-            fontFamily: "monospace",
-            fontSize: "clamp(8px, 1.4vw, 14px)",
-            lineHeight: 1.6,
-            textAlign: "left",
-          }}
-        >
-          <span style={{ color: "#8b949e" }}>
-            $ npm i @the-node-forge/regex-simplifier
-          </span>
-          <span style={{ color: "#79c0ff" }}>{"explain(/^\\d{5}$/)"}</span>
-          <span style={{ color: "#7ee787" }}>
-            {"// starts with, exactly five digits, ends with"}
-          </span>
-          <span style={{ color: "#79c0ff" }}>
-            {"test('12345', 'zip') // true"}
-          </span>
-        </div>
+        <img src={nodeforge} alt="The Node Forge logo and NPM packages" />
       ),
     },
     {
-      title: "Plan. Eat. Repeat.",
+      title: "FieldVoice: AI Voice Reporting App",
       description:
-        "Plan Eat Repeat is a full-stack meal planning app built with React, Node.js, and Auth0, leveraging AWS S3 for image storage, a relational database for real-time meal planning and recipe management, and Redux for state management, offering features like a cookbook, chef assignments, calendar integration, and dietary preference customization.",
-      buttonText: "In Progress",
+        "An AI voice assistant that writes inspection reports for water-damage field crews. It asks each question out loud with AWS Polly, listens with the Web Speech API, and uses OpenAI to turn messy spoken answers into clean, professional report language. Reports are built from JSON templates, so new report types need no new code. Mobile-first React and Vite front end, Node.js and Express back end, deployed with Vercel serverless functions.",
+      buttonText: "Mobile Web App",
       buttonLink: "",
-      screenContent: <img src={planeatrepeat} alt="Project" />,
-      // mobileImage: airtravelmobile,
+      codeLink: "https://github.com/andrewgomez1992/fieldvoice",
+      screenContent: <img src={fieldvoice} alt="FieldVoice app screens" />,
     },
     {
       title: "Vanish Candles",
@@ -101,24 +56,6 @@ const Work = () => {
       codeLink: "https://github.com/andrewgomez1992/vanish-candles",
       screenContent: <img src={vanish} alt="Project" />,
       // mobileImage: flixmobile,
-    },
-    {
-      title: "Nova AI",
-      description:
-        "Nova AI is a conversational AI chat application rebuilt using React, Vite, and Google’s Generative AI library. It features an intuitive interface with support for data visualization through Highcharts, responsive design elements, and dynamic interactions, providing an engaging and efficient way to interact with AI.",
-      buttonText: "Live Demo",
-      buttonLink: "https://deployed-ari-ai.vercel.app/",
-      screenContent: <img src={novaai} alt="Project" />,
-      // mobileImage: airtravelmobile,
-    },
-    {
-      title: "T-Shirt Customizer",
-      description:
-        "An app that uses three.js to display a customizable t-shirt by uploading logos.",
-      buttonText: "Live Demo",
-      buttonLink: "https://threejs-tshirt-ai-2tx6.vercel.app",
-      screenContent: <img src={threejs} alt="Project" />,
-      // mobileImage: mobilethreejs,
     },
   ];
 
