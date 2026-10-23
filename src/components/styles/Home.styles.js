@@ -84,6 +84,33 @@ export const Description = styled.p`
 export const ButtonWrapper = styled.div`
   display: flex;
   justify-content: center;
+  column-gap: 16px;
+  flex-wrap: wrap;
+`;
+
+export const ResumeButton = styled.a`
+  color: #000;
+  font-weight: bold;
+  height: 48px;
+  width: 220px;
+  margin-top: 1.5rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 1px;
+  background-color: rgba(255, 255, 255, 0.7);
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+
+  &:hover {
+    background-color: #fff;
+    transform: translateY(-3px);
+  }
 `;
 
 export const ProjectsButton = styled.a`

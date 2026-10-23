@@ -25,7 +25,7 @@ const ProjectShowcase = ({
       <DetailsContainer>
         <h3>{projectTitle}</h3>
         <p>{projectDescription}</p>
-        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+        <div className="button-row">
           {buttonLink ? (
             <a href={buttonLink} target="_blank" rel="noopener noreferrer">
               <CaseStudyButton>{buttonText}</CaseStudyButton>

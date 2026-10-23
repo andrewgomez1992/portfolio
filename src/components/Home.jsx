@@ -7,6 +7,7 @@ import {
   Description,
   ButtonWrapper,
   ProjectsButton,
+  ResumeButton,
 } from "./styles/Home.styles";
 import { scrollToSection } from "../util/scrollToSection";
 import DynamicGreeting from "../util/dynamicGreeting";
@@ -30,6 +31,13 @@ const Home = () => {
               <HiArrowNarrowRight />
             </span>
           </ProjectsButton>
+          <ResumeButton
+            href="/Andrew_Gomez_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            RESUME
+          </ResumeButton>
         </ButtonWrapper>
       </ContentContainer>
     </HomeContainer>

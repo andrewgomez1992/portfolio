@@ -2,9 +2,9 @@ import React from "react";
 import { WorkContainer, WorkWrapper } from "./styles/Work.styles";
 
 // import flix from "../assets/flix.png";
-import vanish from "../assets/vanishcandles.png";
+import vanish from "../assets/vanishcandles.jpg";
 import fieldvoice from "../assets/fieldvoice.png";
-import nodeforge from "../assets/nodeforge.png";
+import nodeforge from "../assets/nodeforge.jpg";
 import thryvFlow from "../assets/thryv-flow.png";
 // import airtravelmobile from "../assets/airtravelmobile.png";
 // import flixmobile from "../assets/flixmobile.png";

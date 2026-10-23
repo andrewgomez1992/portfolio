@@ -64,8 +64,18 @@ export const DetailsContainer = styled.div`
     margin-bottom: 20px;
   }
 
+  .button-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
   @media (max-width: 768px) {
     padding-left: 0;
+
+    .button-row {
+      justify-content: center;
+    }
   }
 `;
 
