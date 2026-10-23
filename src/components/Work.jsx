@@ -6,11 +6,16 @@ import vanish from "../assets/vanishcandles.jpg";
 import fieldvoice from "../assets/fieldvoice.png";
 import nodeforge from "../assets/nodeforge.jpg";
 import thryvFlow from "../assets/thryv-flow.png";
+import trail from "../assets/trail.png";
+
 // import airtravelmobile from "../assets/airtravelmobile.png";
 // import flixmobile from "../assets/flixmobile.png";
 // import mobilethreejs from "../assets/mobilethreejs.png";
 import { HeaderContainer, Title } from "./styles/About.styles";
 import ProjectShowcase from "./ProjectShowcase";
+
+// Paste the Vercel URL of the Trail demo here.
+const TRAIL_DEMO_URL = "https://job-tracker-two-bay.vercel.app";
 
 const Work = () => {
   const projectList = [
@@ -25,6 +30,17 @@ const Work = () => {
           src={thryvFlow}
           alt="Free-trial checkout architecture: React, Node.js, SQL, Recurly"
         />
+      ),
+    },
+    {
+      title: "Trail: Job Search Command Center",
+      description:
+        "A full stack job tracker I built and use for my own search. A drag-and-drop pipeline, daily goals and streaks, automatic follow-up reminders, resume-to-posting match scores, interview prep with a STAR story bank, LinkedIn outreach templates, and a one-click bookmarklet that saves jobs from any site. React 19, Vite and TanStack Query on the front end; Express 5, SQLite and Zod on the back end. The live demo runs the real backend code in your browser on SQLite (WebAssembly), so you can click around with sample data.",
+      buttonText: "Live Demo",
+      buttonLink: TRAIL_DEMO_URL,
+      codeLink: "https://github.com/andrewgomez1992/job-tracker",
+      screenContent: (
+        <img src={trail} alt="Trail job tracker dashboard on desktop and phone" />
       ),
     },
     {
