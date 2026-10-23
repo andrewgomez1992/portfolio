@@ -30,16 +30,16 @@ const About = () => {
           <IntroText>
             <h2>Get to know me!</h2>
             <p>
-              Taming bugs and wrangling code one commit at a time. While "cowboy
-              coding" might sound a little wild, I like to think of it as adding
-              some creative flair to problem-solving.
+              I'm a full stack engineer with 4 years of experience shipping
+              production features on a SaaS platform with 50,000+ users. At
+              Thryv I've built subscription, free-trial and billing systems end to
+              end, from Node.js microservices and SQL to React checkout flows
+              integrated with Recurly.
             </p>
             <p>
-              Armed with a keyboard and a passion for crafting clean, scalable
-              code, I thrive on solving complex problems and delivering
-              efficient, user-friendly applications. I’m dedicated to meeting
-              deadlines with precision and leaving a trail of successful
-              projects behind. Let’s connect and create something impactful!
+              I'm strongest in React, TypeScript, Node.js and payments, and I
+              care about clean, tested code that's easy for the next engineer
+              to pick up. Let's connect!
             </p>
             <ProjectsButton onClick={() => scrollToSection("contact")}>
               CONTACT
@@ -51,22 +51,24 @@ const About = () => {
           <SkillsContainer>
             <h3>My Skills</h3>
             <SkillsList>
+              <span>TypeScript</span>
               <span>JavaScript</span>
               <span>React</span>
               <span>Redux</span>
-              <span>Node Js</span>
+              <span>Node.js</span>
+              <span>NestJS</span>
               <span>Express</span>
+              <span>REST APIs</span>
+              <span>Microservices</span>
+              <span>SQL / MySQL</span>
+              <span>MongoDB</span>
+              <span>Redis</span>
+              <span>Stripe</span>
+              <span>Recurly</span>
               <span>AWS</span>
-              <span>SQL</span>
-              <span>HTML</span>
-              <span>CSS</span>
               <span>Jest</span>
-              <span>GIT</span>
-              <span>Github</span>
-              <span>Responsive Design</span>
-              <span>Communication</span>
-              <span>Critical Thinking</span>
-              <span>Debugging</span>
+              <span>Cypress</span>
+              <span>Git</span>
             </SkillsList>
           </SkillsContainer>
         </ContentGrid>

@@ -41,7 +41,7 @@ const Footer = () => {
       </FooterContent>
       <FooterBottom>
         <p>
-          © Copyright 2024. Made by <a href="/">Drew Gomez</a>
+          © Copyright {new Date().getFullYear()}. Made by <a href="/">Drew Gomez</a>
         </p>
       </FooterBottom>
     </FooterContainer>

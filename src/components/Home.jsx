@@ -20,9 +20,8 @@ const Home = () => {
           <DynamicGreeting />
         </IntroText>
         <Description>
-          I craft websites and apps that solve problems, deliver results, and
-          create seamless, impactful experiences. Let’s build something
-          exceptional.
+          Full stack engineer building React, TypeScript and Node.js products,
+          with a focus on payments, subscriptions and checkout flows.
         </Description>
         <ButtonWrapper>
           <ProjectsButton onClick={() => scrollToSection("projects")}>

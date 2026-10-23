@@ -13,6 +13,7 @@ const ProjectShowcase = ({
   projectDescription,
   buttonText,
   buttonLink,
+  codeLink,
   screenContent,
 }) => {
   return (
@@ -24,9 +25,25 @@ const ProjectShowcase = ({
       <DetailsContainer>
         <h3>{projectTitle}</h3>
         <p>{projectDescription}</p>
-        <a href={buttonLink} target="_blank" rel="noopener noreferrer">
-          <CaseStudyButton>{buttonText}</CaseStudyButton>
-        </a>
+        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+          {buttonLink ? (
+            <a href={buttonLink} target="_blank" rel="noopener noreferrer">
+              <CaseStudyButton>{buttonText}</CaseStudyButton>
+            </a>
+          ) : (
+            <CaseStudyButton
+              as="span"
+              style={{ cursor: "default", opacity: 0.7 }}
+            >
+              {buttonText}
+            </CaseStudyButton>
+          )}
+          {codeLink && (
+            <a href={codeLink} target="_blank" rel="noopener noreferrer">
+              <CaseStudyButton>View Code</CaseStudyButton>
+            </a>
+          )}
+        </div>
       </DetailsContainer>
     </ShowcaseContainer>
   );

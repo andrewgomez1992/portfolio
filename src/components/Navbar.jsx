@@ -18,8 +18,7 @@ import { scrollToSection } from "../util/scrollToSection";
 const Navbar = () => {
   const linkedInURL = "https://www.linkedin.com/in/andrewgomez1992";
   const githubURL = "https://github.com/andrewgomez1992";
-  const resumeURL =
-    "https://drive.google.com/file/d/1loyZohxeVkb8Bt5GixBK9ISSiObjWMcA/view?usp=sharing";
+  const resumeURL = "/Andrew_Gomez_Resume.pdf";
 
   const [nav, setNav] = useState(false);
 
@@ -137,12 +136,12 @@ const Navbar = () => {
       <SocialIcons>
         <ul>
           <li>
-            <a href="/" onClick={() => window.open(linkedInURL, "_blank")}>
+            <a href={linkedInURL} target="_blank" rel="noopener noreferrer">
               Linkedin <FaLinkedin size={30} />
             </a>
           </li>
           <li>
-            <a href="/" onClick={() => window.open(githubURL, "_blank")}>
+            <a href={githubURL} target="_blank" rel="noopener noreferrer">
               Github <FaGithub size={30} />
             </a>
           </li>
@@ -152,7 +151,7 @@ const Navbar = () => {
             </a>
           </li>
           <li>
-            <a href="/" onClick={() => window.open(resumeURL, "_blank")}>
+            <a href={resumeURL} target="_blank" rel="noopener noreferrer">
               Resume <BsFillPersonLinesFill size={30} />
             </a>
           </li>
