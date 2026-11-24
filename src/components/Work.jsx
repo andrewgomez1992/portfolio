@@ -58,9 +58,9 @@ const Work = () => {
       title: "FieldVoice: AI Voice Reporting App",
       description:
         "An AI voice assistant that writes inspection reports for water-damage field crews, hands-free. It runs two interchangeable engines: a live speech-to-speech conversation over WebRTC with OpenAI's realtime model, and a cheaper step-by-step wizard driven by AWS Polly. The OpenAI key never reaches the phone \u2014 the server mints 300-second ephemeral credentials instead \u2014 and every session carries a hard 25-minute cap with live per-token cost estimation. Reports build from JSON templates, so new report types ship without new code. React and Vite front end, Node.js and Express back end.",
-      buttonText: "Watch Demo",
-      // TODO: paste the demo video URL here once recorded.
-      buttonLink: "",
+      buttonText: "How It Works",
+      buttonLink:
+        "https://github.com/andrewgomez1992/fieldvoice#two-engines-one-report",
       codeLink: "https://github.com/andrewgomez1992/fieldvoice",
       screenContent: <img src={fieldvoice} alt="FieldVoice app screens" />,
     },
