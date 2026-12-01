@@ -93,3 +93,38 @@ export const CaseStudyButton = styled.button`
     background-color: #333333;
   }
 `;
+
+/* ---- inline endorsement under a project description ---- */
+export const Endorsement = styled.div`
+  margin: 18px 0 20px;
+  padding: 14px 16px 14px 18px;
+  border-left: 3px solid #0a7969;
+  background-color: rgba(10, 121, 105, 0.06);
+  border-radius: 0 10px 10px 0;
+`;
+
+export const EndorsementQuote = styled.p`
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  font-style: italic;
+  color: #3d3d3d;
+
+  strong {
+    font-style: normal;
+    font-weight: 700;
+    color: #121212;
+  }
+`;
+
+export const EndorsementBy = styled.div`
+  margin-top: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #121212;
+
+  span {
+    font-weight: 500;
+    color: #6a6a6a;
+  }
+`;

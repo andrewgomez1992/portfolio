@@ -6,6 +6,9 @@ import {
   ImageContainer,
   ShowcaseContainer,
   ScreenOverlay,
+  Endorsement,
+  EndorsementQuote,
+  EndorsementBy,
 } from "./styles/ProjectShowcase.styles";
 
 const ProjectShowcase = ({
@@ -15,6 +18,7 @@ const ProjectShowcase = ({
   buttonLink,
   codeLink,
   screenContent,
+  endorsement,
 }) => {
   return (
     <ShowcaseContainer>
@@ -25,6 +29,21 @@ const ProjectShowcase = ({
       <DetailsContainer>
         <h3>{projectTitle}</h3>
         <p>{projectDescription}</p>
+
+        {endorsement && (
+          <Endorsement>
+            <EndorsementQuote>{endorsement.quote}</EndorsementQuote>
+            <EndorsementBy>
+              {endorsement.name}
+              <span>
+                {" "}
+                · {endorsement.role}
+                {endorsement.relation ? ` · ${endorsement.relation}` : ""}
+              </span>
+            </EndorsementBy>
+          </Endorsement>
+        )}
+
         <div className="button-row">
           {buttonLink ? (
             <a href={buttonLink} target="_blank" rel="noopener noreferrer">

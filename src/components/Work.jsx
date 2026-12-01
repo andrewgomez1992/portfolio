@@ -25,6 +25,22 @@ const Work = () => {
         "Professional work at Thryv: stood up a new Node.js microservice for the free-trial program and built it end to end, from API endpoints and business logic to the React checkout. Integrated Recurly billing for sign-up, trial-to-paid conversion and plan management, now serving thousands of trial members on a platform with 50,000+ users.",
       buttonText: "Professional Work",
       buttonLink: "",
+      endorsement: {
+        quote: (
+          <>
+            &ldquo;His contributions spanned both frontend and backend
+            development, including complex API integrations and the development
+            of Marketing Center&rsquo;s{" "}
+            <strong>in-app checkout and subscription management</strong>{" "}
+            functionality, <strong>integrating with Recurly</strong> to support
+            billing, plan changes, and the{" "}
+            <strong>full subscription lifecycle</strong>.&rdquo;
+          </>
+        ),
+        name: "Bryan Hawkins",
+        role: "Senior Product Engineer & Tech Lead, Thryv",
+        relation: "managed Andrew directly",
+      },
       screenContent: (
         <img
           src={thryvFlow}
@@ -98,6 +114,7 @@ const Work = () => {
               buttonLink={project.buttonLink}
               codeLink={project.codeLink}
               screenContent={project.screenContent}
+              endorsement={project.endorsement}
               mobileImage={project.mobileImage}
             />
           ))}

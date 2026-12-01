@@ -12,7 +12,7 @@ const Footer = () => {
     <FooterContainer>
       <FooterContent>
         <div className="footer-left">
-          <h2>Drew Gomez</h2>
+          <h2>Andrew Gomez</h2>
           <p>
             A <span>Full Stack Web Developer</span> building and managing
             Websites and Web Applications that lead to the success of the
@@ -41,7 +41,7 @@ const Footer = () => {
       </FooterContent>
       <FooterBottom>
         <p>
-          © Copyright {new Date().getFullYear()}. Made by <a href="/">Drew Gomez</a>
+          © Copyright {new Date().getFullYear()}. Made by <a href="/">Andrew Gomez</a>
         </p>
       </FooterBottom>
     </FooterContainer>
