@@ -163,8 +163,16 @@ export default function World({ nodes, activeId, onPick, onFail }) {
       mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
       mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
     };
-    const onClick = () => {
-      if (hoverId) onPick(hoverId);
+    // A touch tap often fires no pointermove, so `hoverId` can be stale. Re-pick
+    // from the click's own coordinates instead (without moving the parallax `mouse`).
+    const tap = new THREE.Vector2();
+    const onClick = (e) => {
+      const r = el.getBoundingClientRect();
+      tap.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      tap.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      ray.setFromCamera(tap, camera);
+      const hit = ray.intersectObjects(picks, false)[0];
+      if (hit) onPick(hit.object.userData.id);
     };
     el.addEventListener("pointermove", onMove);
     el.addEventListener("click", onClick);
