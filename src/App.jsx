@@ -24,7 +24,7 @@ class WorldBoundary extends Component {
   }
 }
 
-const WORLD_NODES = [...NODES, ...SECTIONS];
+const WORLD_NODES = [...NODES, ...SECTIONS.filter((s) => s.inScene !== false)];
 const PANELS = ["agents", "about", "contact"];
 const zoomBy = (factor) => window.dispatchEvent(new CustomEvent("world-zoom", { detail: { factor } }));
 

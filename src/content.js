@@ -188,9 +188,10 @@ export const AGENTS = [
   },
 ];
 
-// Section nodes in the 3D world. They open panels instead of flying to a project.
+// Sections open panels instead of flying to a project. Those with inScene: false are
+// not drawn in the 3D world but still work from the nav, chip strip, terminal and hash links.
 export const SECTIONS = [
   { id: "s-agents", label: "agents", chip: "AI agents", panel: "agents", kind: "ring", section: true, pos: [3.8, -1.6, 3.4] },
-  { id: "s-about", label: "about", chip: "About", panel: "about", kind: "disc", section: true, pos: [-3.7, -1.4, -0.4] },
-  { id: "s-contact", label: "contact", chip: "Contact", panel: "contact", kind: "beacon", section: true, pos: [0.6, -1.8, -4.3] },
+  { id: "s-about", inScene: false, label: "about", chip: "About", panel: "about", kind: "disc", section: true, pos: [-3.7, -1.4, -0.4] },
+  { id: "s-contact", inScene: false, label: "contact", chip: "Contact", panel: "contact", kind: "beacon", section: true, pos: [0.6, -1.8, -4.3] },
 ];

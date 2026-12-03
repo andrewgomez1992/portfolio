@@ -30,8 +30,8 @@ button { font-family: inherit; cursor: pointer; }
 .world canvas { display: block; width: 100%; height: 100%; }
 .node-label {
   position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
-  font: 500 12px var(--mono); color: var(--g); letter-spacing: .04em;
-  padding: 4px 8px; border: 1px solid var(--g-dim); background: rgba(var(--bg-rgb), .72); border-radius: 4px;
+  font: 500 12px var(--mono); color: var(--alt); letter-spacing: .04em;
+  padding: 4px 8px; border: 1px solid var(--alt-dim); background: rgba(var(--bg-rgb), .72); border-radius: 4px;
   will-change: transform;
 }
 .topbar {
@@ -232,7 +232,7 @@ kbd { font: inherit; padding: 1px 6px; border: 1px solid var(--g-dim); border-ra
 
 .theme-btn { font: 500 13px var(--mono); }
 .overlay-in.narrow { max-width: 720px; }
-.node-label.section { border-style: dashed; color: var(--alt); border-color: var(--alt-dim); }
+.node-label.section { border-style: dashed; }
 .nav > button.sec { color: var(--alt); }
 .nav > button.sec:hover { opacity: .85; color: var(--alt); }
 .nav > button.sec.on { border-color: var(--alt-dim); color: var(--alt); }
