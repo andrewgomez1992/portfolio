@@ -58,7 +58,7 @@ export const NODES = [
     cmd: "thryv", // name shown in the terminal; "checkout" (the id) still works as an alias
     label: "Thryv",
     chip: "Thryv",
-    tagline: "Free trials and subscriptions",
+    tagline: "Checkout, billing and free trials",
     kind: "dodeca",
     pos: [-5.6, 1.8, 4.4],
     description:
