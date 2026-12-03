@@ -174,7 +174,7 @@ export default function App() {
         <p>{PROFILE.sub}</p>
         <button className="cta" aria-label="Meet my coding agents" onClick={() => openPanel("agents")}>
           <span className="cta-full">Meet my coding agents →</span>
-          <span className="cta-short" aria-hidden="true">✦ AI</span>
+          <span className="cta-short" aria-hidden="true">✦ AI agents</span>
         </button>
       </div>
 
