@@ -1,4 +1,12 @@
-import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import {
+  Component,
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import Terminal from "./Terminal.jsx";
 import Plain from "./Plain.jsx";
 import AgentBay from "./Agents.jsx";
@@ -26,7 +34,8 @@ class WorldBoundary extends Component {
 
 const WORLD_NODES = [...NODES, ...SECTIONS.filter((s) => s.inScene !== false)];
 const PANELS = ["agents", "about", "contact"];
-const zoomBy = (factor) => window.dispatchEvent(new CustomEvent("world-zoom", { detail: { factor } }));
+const zoomBy = (factor) =>
+  window.dispatchEvent(new CustomEvent("world-zoom", { detail: { factor } }));
 
 function canWebGL() {
   try {
@@ -80,7 +89,11 @@ export default function App() {
   useEffect(() => {
     const h = mode === "plain" ? "plain" : panel || activeId || "";
     try {
-      window.history.replaceState(null, "", h ? `#${h}` : window.location.pathname);
+      window.history.replaceState(
+        null,
+        "",
+        h ? `#${h}` : window.location.pathname
+      );
     } catch (e) {
       /* sandboxed preview: ignore */
     }
@@ -137,7 +150,8 @@ export default function App() {
     const t = e.changedTouches[0];
     const dx = t.clientX - s[0];
     const dy = t.clientY - s[1];
-    if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5)
+      step(dx < 0 ? 1 : -1);
   };
 
   if (mode === "plain") {
@@ -153,19 +167,57 @@ export default function App() {
     <div className={active || panel ? "stage has-open" : "stage"}>
       <WorldBoundary onFail={() => setMode("plain")}>
         <Suspense fallback={null}>
-          <World nodes={WORLD_NODES} activeId={activeId} onPick={pick} onFail={() => setMode("plain")} />
+          <World
+            nodes={WORLD_NODES}
+            activeId={activeId}
+            onPick={pick}
+            onFail={() => setMode("plain")}
+          />
         </Suspense>
       </WorldBoundary>
 
       <header className="topbar">
-        <span className="brand">andrew<span className="g">.</span>gomez</span>
+        <span className="brand">
+          andrew<span className="g">.</span>gomez
+        </span>
         <nav className="nav" aria-label="Main">
-          <button className={!panel ? "on" : ""} onClick={() => { setPanel(null); setActive(null); }}>Projects</button>
-          <button className={panel === "agents" ? "sec on" : "sec"} onClick={() => openPanel("agents")}>AI agents</button>
-          <button className={panel === "about" ? "sec on" : "sec"} onClick={() => openPanel("about")}>About</button>
-          <button className={panel === "contact" ? "sec on" : "sec"} onClick={() => openPanel("contact")}>Contact</button>
-          <a href={PROFILE.resume} target="_blank" rel="noopener noreferrer">Résumé ↗</a>
-          <button className="theme-btn" onClick={toggleTheme} aria-label={`Switch color theme, currently ${theme.name}`}>◐<span className="theme-name"> {theme.name}</span></button>
+          <button
+            className={!panel ? "on" : ""}
+            onClick={() => {
+              setPanel(null);
+              setActive(null);
+            }}
+          >
+            Projects
+          </button>
+          <button
+            className={panel === "agents" ? "sec on" : "sec"}
+            onClick={() => openPanel("agents")}
+          >
+            AI agents
+          </button>
+          <button
+            className={panel === "about" ? "sec on" : "sec"}
+            onClick={() => openPanel("about")}
+          >
+            About
+          </button>
+          <button
+            className={panel === "contact" ? "sec on" : "sec"}
+            onClick={() => openPanel("contact")}
+          >
+            Contact
+          </button>
+          <a href={PROFILE.resume} target="_blank" rel="noopener noreferrer">
+            Résumé ↗
+          </a>
+          <button
+            className="theme-btn"
+            onClick={toggleTheme}
+            aria-label={`Switch color theme, currently ${theme.name}`}
+          >
+            ◐<span className="theme-name"> {theme.name}</span>
+          </button>
         </nav>
       </header>
 
@@ -173,20 +225,31 @@ export default function App() {
         <div className="eyebrow">// full stack engineer</div>
         <h1>{PROFILE.headline}</h1>
         <p>{PROFILE.sub}</p>
-        <button className="cta" aria-label="Meet my coding agents" onClick={() => openPanel("agents")}>
-          <span className="cta-full">Meet my coding agents →</span>
-          <span className="cta-short" aria-hidden="true">✦ AI agents</span>
+        <button
+          className="cta"
+          aria-label="How I build with AI"
+          onClick={() => openPanel("agents")}
+        >
+          <span className="cta-full">How I build with AI →</span>
+          <span className="cta-short" aria-hidden="true">
+            ✦ AI agents
+          </span>
         </button>
       </div>
 
       {hint && !panel && (
         <div className="hint" role="status">
-          Click a shape · scroll to zoom · <b>[ brackets ]</b> open sections · <kbd>/</kbd> to type · <kbd>←</kbd> <kbd>→</kbd> to browse
+          Click a shape · scroll to zoom · <b>[ brackets ]</b> open sections ·{" "}
+          <kbd>/</kbd> to type · <kbd>←</kbd> <kbd>→</kbd> to browse
         </div>
       )}
 
       <div className="dock">
-        <nav className="strip" ref={strip} aria-label="Jump to a project or section">
+        <nav
+          className="strip"
+          ref={strip}
+          aria-label="Jump to a project or section"
+        >
           {[...NODES, ...SECTIONS].map((n) => {
             const on = n.section ? panel === n.panel : activeId === n.id;
             return (
@@ -209,24 +272,60 @@ export default function App() {
           openPanel={openPanel}
         />
         {active && (
-          <aside className="card" aria-label={`${active.label} details`} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd}>
+          <aside
+            className="card"
+            aria-label={`${active.label} details`}
+            onTouchStart={onSwipeStart}
+            onTouchEnd={onSwipeEnd}
+          >
             <div className="card-top">
               <h2>{active.label}</h2>
-              <button className="x" onClick={() => setActive(null)} aria-label="Close project">×</button>
+              <button
+                className="x"
+                onClick={() => setActive(null)}
+                aria-label="Close project"
+              >
+                ×
+              </button>
             </div>
             <div className="tagline">{active.tagline}</div>
             <p>{active.description}</p>
-            <div className="tags">{active.stack.map((s) => <span key={s}>{s}</span>)}</div>
+            <div className="tags">
+              {active.stack.map((s) => (
+                <span key={s}>{s}</span>
+              ))}
+            </div>
             <div className="actions">
-              {active.demo && <button className="btn primary" onClick={() => setDemo(active.demo)}>Launch demo</button>}
+              {active.demo && (
+                <button
+                  className="btn primary"
+                  onClick={() => setDemo(active.demo)}
+                >
+                  Launch demo
+                </button>
+              )}
               {active.links.map(([l, h]) => (
-                <a key={l} className="btn" href={h} target="_blank" rel="noopener noreferrer">{l} ↗</a>
+                <a
+                  key={l}
+                  className="btn"
+                  href={h}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {l} ↗
+                </a>
               ))}
             </div>
             <div className="pager">
-              <button onClick={() => step(-1)} aria-label="Previous project">← prev</button>
-              <span>{idx + 1} / {NODES.length}</span>
-              <button onClick={() => step(1)} aria-label="Next project">next →</button>
+              <button onClick={() => step(-1)} aria-label="Previous project">
+                ← prev
+              </button>
+              <span>
+                {idx + 1} / {NODES.length}
+              </span>
+              <button onClick={() => step(1)} aria-label="Next project">
+                next →
+              </button>
             </div>
           </aside>
         )}
@@ -241,7 +340,9 @@ export default function App() {
           <div className="demo-bar">
             <span>{demo}</span>
             <span>
-              <a href={demo} target="_blank" rel="noopener noreferrer">open in new tab ↗</a>
+              <a href={demo} target="_blank" rel="noopener noreferrer">
+                open in new tab ↗
+              </a>
               <button onClick={() => setDemo(null)}>close (esc)</button>
             </span>
           </div>
