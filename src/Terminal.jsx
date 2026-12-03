@@ -15,6 +15,7 @@ export default function Terminal({ activeId, setActive, openDemo, openAgents, op
   const bodyRef = useRef(null);
   const inputRef = useRef(null);
   const active = NODES.find((n) => n.id === activeId);
+  const nm = (n) => n?.cmd || n?.id; // terminal-facing name (id is the internal key)
 
   useEffect(() => {
     if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
@@ -34,7 +35,7 @@ export default function Terminal({ activeId, setActive, openDemo, openAgents, op
   useEffect(() => {
     if (activeId && activeId !== prevActive.current) {
       const n = NODES.find((x) => x.id === activeId);
-      setLines((l) => [...l, { t: `~/${n.id}  ${n.tagline}`, c: "ok" }]);
+      setLines((l) => [...l, { t: `~/${nm(n)}  ${n.tagline}`, c: "ok" }]);
     }
     prevActive.current = activeId;
   }, [activeId]);
@@ -42,7 +43,10 @@ export default function Terminal({ activeId, setActive, openDemo, openAgents, op
   const say = (arr) => setLines((l) => [...l, ...arr.map((t) => (typeof t === "string" ? { t } : t))]);
   const find = (q) => {
     const s = q.toLowerCase();
-    return NODES.find((n) => n.id === s) || NODES.find((n) => n.id.startsWith(s) || n.label.toLowerCase().startsWith(s));
+    return (
+      NODES.find((n) => n.id === s || n.cmd === s) ||
+      NODES.find((n) => n.id.startsWith(s) || nm(n).startsWith(s) || n.label.toLowerCase().startsWith(s))
+    );
   };
 
   const run = (raw) => {
@@ -69,7 +73,7 @@ export default function Terminal({ activeId, setActive, openDemo, openAgents, op
         ]);
         break;
       case "ls":
-        say(NODES.map((n) => `${n.id.padEnd(11)} ${n.tagline}`));
+        say(NODES.map((n) => `${nm(n).padEnd(11)} ${n.tagline}`));
         break;
       case "cd": {
         if (!arg || arg === "~" || arg === "..") {
@@ -144,7 +148,7 @@ export default function Terminal({ activeId, setActive, openDemo, openAgents, op
       const m = value.match(/^cd\s+(.*)$/i);
       if (m) {
         const n = find(m[1]);
-        if (n) setValue(`cd ${n.id}`);
+        if (n) setValue(`cd ${nm(n)}`);
       }
     }
   };
@@ -155,14 +159,14 @@ export default function Terminal({ activeId, setActive, openDemo, openAgents, op
     ["agents", "agents"],
     ["about", "about"],
     ["contact", "contact"],
-    ...NODES.map((n) => [`cd ${n.id}`, n.id]),
+    ...NODES.map((n) => [`cd ${nm(n)}`, nm(n)]),
   ];
 
   return (
     <section className={`terminal ${open ? "" : "min"}`} aria-label="Terminal">
       <div className="term-bar">
         <span className="dot" /><span className="dot" /><span className="dot" />
-        <span className="term-title">~/{activeId || "portfolio"} — zsh</span>
+        <span className="term-title">~/{nm(active) || "portfolio"} — zsh</span>
         <button className="term-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           {open ? "minimize" : "terminal"}
         </button>
@@ -173,7 +177,7 @@ export default function Terminal({ activeId, setActive, openDemo, openAgents, op
             <div key={i} className={`tl ${l.c || ""}`}>{l.t}</div>
           ))}
           <label className="term-input">
-            <span className="prompt">{activeId ? `~/${activeId}` : "~"} $</span>
+            <span className="prompt">{active ? `~/${nm(active)}` : "~"} $</span>
             <input
               ref={inputRef}
               value={value}

@@ -39,9 +39,10 @@ function canWebGL() {
 
 function fromHash() {
   const h = (window.location.hash || "").replace("#", "");
+  const node = NODES.find((n) => n.id === h || n.cmd === h);
   return {
     panel: PANELS.includes(h) ? h : null,
-    node: NODES.some((n) => n.id === h) ? h : null,
+    node: node ? node.id : null,
   };
 }
 

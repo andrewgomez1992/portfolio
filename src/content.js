@@ -55,13 +55,14 @@ export const NODES = [
   },
   {
     id: "checkout",
-    label: "Thryv Checkout",
-    chip: "Checkout",
+    cmd: "thryv", // name shown in the terminal; "checkout" (the id) still works as an alias
+    label: "Thryv",
+    chip: "Thryv",
     tagline: "Free trials and subscriptions",
     kind: "dodeca",
     pos: [-5.6, 1.8, 4.4],
     description:
-      "Professional work at Thryv: stood up a Node.js microservice for the free-trial program and built it end to end, from API endpoints and business logic to the React checkout. Recurly handles sign-up, trial-to-paid conversion and plan management for thousands of trial members on a platform with 50,000+ users.",
+      "Four years on the signup-to-paid path of Thryv's Marketing Center SaaS platform (50,000+ users): free trial, checkout, plan changes and Recurly billing, from Node.js microservices and SQL to the React flows customers use. Checkout and billing are the headline: I cut first-time checkout from 3 steps to a single “Confirm and Pay” and built a guardrail service that validates every plan change before it reaches the billing provider. Top author on 7 of 10 core billing files, and one of the team's primary code reviewers.",
     stack: ["Node.js", "React", "SQL", "Recurly", "Microservices"],
     links: [],
   },
