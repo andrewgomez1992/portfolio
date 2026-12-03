@@ -1,70 +1,74 @@
-# Getting Started with Create React App
+# Portfolio (drew-gomez.com)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio for Andrew Gomez, a full stack software engineer.
 
-## Available Scripts
+The main view is a 3D scene with one node per project and a small terminal. Click a node, or use the terminal or the nav, to open a project card. The nav also opens an **AI agents** section, an **About** panel and a **Contact** form. A plain-HTML version of the same content is shown instead of the 3D scene when WebGL is unavailable, when the browser asks for reduced motion, or when the 3D code fails to load.
 
-In the project directory, you can run:
+## Stack
 
-### `npm start`
+- [Vite](https://vite.dev) 6 and [React](https://react.dev) 19
+- [Three.js](https://threejs.org) for the 3D scene (loaded as its own chunk, only when the scene is shown)
+- Plain CSS in `src/styles.css`; no CSS framework
+- Deployed on Vercel (see `vercel.json`)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+There are no automated tests.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Run it
 
-### `npm test`
+You need Node.js 18, 20, or 22 and newer. That is the range Vite 6 declares in its `engines` field.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm run dev
+```
 
-### `npm run build`
+`npm run dev` starts the Vite dev server and prints the local URL.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm run build
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+`npm run build` writes the production build to `dist/`. `npm run preview` serves that build locally.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Layout
 
-### `npm run eject`
+```
+index.html          page shell: meta tags, fonts, analytics scripts
+vite.config.js      Vite config (React plugin)
+vercel.json         Vercel settings: Vite framework, npm run build, dist/
+public/             résumé PDF, favicon, og-image.png, robots.txt
+src/
+  content.js        projects, stack, agents and copy: the single source of truth
+  main.jsx          entry point
+  App.jsx           modes (3D world or plain), nav, hash links, project card
+  World.jsx         the Three.js scene
+  Terminal.jsx      the terminal and its commands (type `help`)
+  Agents.jsx        the AI agents section
+  Panels.jsx        About and Contact panels
+  Plain.jsx         the plain-HTML version of the site
+  theme.js          the green and orange colour themes
+  styles.css        all styles
+  assets/           images from the previous site; the current code does not use them
+legacy/             the previous site (see below)
+CLAUDE.md, .claude/ Claude Code setup (see below)
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Site copy lives in `src/content.js`, not in the components. Projects are the `NODES` array and the agents are the `AGENTS` array.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## The old site
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+`legacy/` holds the previous version of the site, a Create React App project (React 17, styled-components, Tailwind). It is kept for reference only: it is not part of the build, and it is not edited. It has its own `package.json`, and its image imports point at `../assets`, which does not exist inside `legacy/`, so it does not run as it is.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Claude Code setup
 
-## Learn More
+This repo is set up for work with [Claude Code](https://claude.com/claude-code). What each file does:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **`CLAUDE.md`**: project instructions that Claude Code reads. It covers the stack, the commands, the layout, the conventions (real buttons and links, 44px touch targets, reduced motion, no claims on the site that are not true) and what never to do (read secrets, edit `legacy/`, push without being asked).
+- **`.claude/settings.json`**: denies the Read tool on `.env`, `.env.*` and `secrets/**`. It only covers that tool, not shell commands.
+- **`.claude/agents/scout.md`**: a read-only subagent for exploring the code. Its tools are Read, Grep and Glob, its model is Sonnet, and it reports file paths with line numbers and ends with a short plan.
+- **`.claude/agents/reviewer.md`**: a read-only subagent for reviewing changes. Its tools are Read, Grep and Glob, its model is Opus, with high effort. It reports problems with file and line, and checks accessibility, behaviour without WebGL or with reduced motion, whether the site copy is true, and that there are no secrets, no new heavy dependencies and no edits to `legacy/`.
+- **`.claude/skills/check/SKILL.md`**: the `/check` skill, which only the user can invoke. It runs `npm run build` and stops if that fails. Then it runs `git status` and `git diff HEAD` and gives a short summary of the changes, any risks, and a suggested one-line commit message. It does not commit or push.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+`.claude/settings.local.json`, if present, is git-ignored.
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The AI agents section on the site describes these agents. Only each agent's tools and model, where its file sets one, come from the real files. The effort, permission and guardrail settings in that section's simulator are illustrative, and the simulated run is labelled as an illustration, not a real agent.
