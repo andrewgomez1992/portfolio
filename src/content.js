@@ -25,6 +25,7 @@ export const NODES = [
   {
     id: "trail",
     label: "Trail",
+    chip: "Trail",
     tagline: "Job search command center",
     kind: "icosa",
     pos: [7.2, 1.2, 0.6],
@@ -40,6 +41,7 @@ export const NODES = [
   {
     id: "fieldvoice",
     label: "FieldVoice",
+    chip: "FieldVoice",
     tagline: "AI voice reporting for field crews",
     kind: "octa",
     pos: [2.2, -0.8, 7.0],
@@ -54,6 +56,7 @@ export const NODES = [
   {
     id: "checkout",
     label: "Thryv Checkout",
+    chip: "Checkout",
     tagline: "Free trials and subscriptions",
     kind: "dodeca",
     pos: [-5.6, 1.8, 4.4],
@@ -65,6 +68,7 @@ export const NODES = [
   {
     id: "forge",
     label: "The Node Forge",
+    chip: "Forge",
     tagline: "Three published NPM packages",
     kind: "knot",
     pos: [-6.4, -0.4, -3.6],
@@ -79,6 +83,7 @@ export const NODES = [
   {
     id: "vanish",
     label: "Vanish Candles",
+    chip: "Vanish",
     tagline: "Full stack storefront",
     kind: "box",
     pos: [1.0, 1.0, -7.4],
@@ -185,7 +190,7 @@ export const AGENTS = [
 
 // Section nodes in the 3D world. They open panels instead of flying to a project.
 export const SECTIONS = [
-  { id: "s-agents", label: "agents", panel: "agents", kind: "ring", section: true, pos: [3.8, -1.6, 3.4] },
-  { id: "s-about", label: "about", panel: "about", kind: "disc", section: true, pos: [-3.7, -1.4, -0.4] },
-  { id: "s-contact", label: "contact", panel: "contact", kind: "beacon", section: true, pos: [0.6, -1.8, -4.3] },
+  { id: "s-agents", label: "agents", chip: "AI agents", panel: "agents", kind: "ring", section: true, pos: [3.8, -1.6, 3.4] },
+  { id: "s-about", label: "about", chip: "About", panel: "about", kind: "disc", section: true, pos: [-3.7, -1.4, -0.4] },
+  { id: "s-contact", label: "contact", chip: "Contact", panel: "contact", kind: "beacon", section: true, pos: [0.6, -1.8, -4.3] },
 ];

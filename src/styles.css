@@ -255,3 +255,20 @@ kbd { font: inherit; padding: 1px 6px; border: 1px solid var(--g-dim); border-ra
   .cta-full { display: none; }
   .cta-short { display: inline; }
 }
+
+/* ---------- mobile chip strip + card swipe ---------- */
+.strip { display: none; }
+@media (max-width: 720px) {
+  .strip {
+    display: flex; flex: 0 0 100%; gap: 8px; overflow-x: auto; padding: 2px 2px 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip-chip {
+    flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; white-space: nowrap;
+    font: 500 13px var(--mono); color: var(--fg); background: rgba(var(--panel-rgb), .92);
+    border: 1px solid var(--g-dim); backdrop-filter: blur(8px);
+  }
+  .strip-chip.on { background: var(--g); border-color: var(--g); color: var(--on-g); font-weight: 700; }
+  .card { touch-action: pan-y; }
+}

@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Terminal from "./Terminal.jsx";
 import Plain from "./Plain.jsx";
 import AgentBay from "./Agents.jsx";
@@ -113,6 +113,32 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [panel, demo, mode, step]);
 
+  // mobile chip strip: keep the active chip centred in view
+  const strip = useRef(null);
+  useEffect(() => {
+    const bar = strip.current;
+    const chip = bar?.querySelector(".strip-chip.on");
+    if (!bar || !chip) return;
+    const left = chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2;
+    bar.scrollTo({ left, behavior: reduced ? "auto" : "smooth" });
+  }, [activeId, panel, reduced]);
+
+  // swipe left/right on the open card to browse; ignore mostly-vertical drags so the card still scrolls
+  const swipe = useRef(null);
+  const onSwipeStart = (e) => {
+    const t = e.touches[0];
+    swipe.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;
+  };
+  const onSwipeEnd = (e) => {
+    const s = swipe.current;
+    swipe.current = null;
+    if (!s) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - s[0];
+    const dy = t.clientY - s[1];
+    if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  };
+
   if (mode === "plain") {
     return <Plain canWorld={webgl} goWorld={() => setMode("world")} />;
   }
@@ -159,6 +185,21 @@ export default function App() {
       )}
 
       <div className="dock">
+        <nav className="strip" ref={strip} aria-label="Jump to a project or section">
+          {[...NODES, ...SECTIONS].map((n) => {
+            const on = n.section ? panel === n.panel : activeId === n.id;
+            return (
+              <button
+                key={n.id}
+                className={on ? "strip-chip on" : "strip-chip"}
+                aria-current={on ? "true" : undefined}
+                onClick={() => pick(n.id)}
+              >
+                {n.chip}
+              </button>
+            );
+          })}
+        </nav>
         <Terminal
           activeId={activeId}
           setActive={setActive}
@@ -167,7 +208,7 @@ export default function App() {
           openPanel={openPanel}
         />
         {active && (
-          <aside className="card" aria-label={`${active.label} details`}>
+          <aside className="card" aria-label={`${active.label} details`} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd}>
             <div className="card-top">
               <h2>{active.label}</h2>
               <button className="x" onClick={() => setActive(null)} aria-label="Close project">×</button>
