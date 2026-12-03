@@ -48,7 +48,6 @@ src/
   Plain.jsx         the plain-HTML version of the site
   theme.js          the green and orange colour themes
   styles.css        all styles
-  assets/           images from the previous site; the current code does not use them
 legacy/             the previous site (see below)
 CLAUDE.md, .claude/ Claude Code setup (see below)
 ```
@@ -57,7 +56,7 @@ Site copy lives in `src/content.js`, not in the components. Projects are the `NO
 
 ## The old site
 
-`legacy/` holds the previous version of the site, a Create React App project (React 17, styled-components, Tailwind). It is kept for reference only: it is not part of the build, and it is not edited. It has its own `package.json`, and its image imports point at `../assets`, which does not exist inside `legacy/`, so it does not run as it is.
+`legacy/` holds the previous version of the site, a Create React App project (React 17, styled-components, Tailwind). It is kept for reference only: it is not part of the build, and it is not edited. It has its own `package.json`, and its image imports point at `../assets`, but those image files have been removed from the repo, so it does not run as it is.
 
 ## Claude Code setup
 
