@@ -1,0 +1,187 @@
+import { useCallback, useEffect, useState } from "react";
+import World from "./World.jsx";
+import Terminal from "./Terminal.jsx";
+import Plain from "./Plain.jsx";
+import AgentBay from "./Agents.jsx";
+import { AboutPanel, ContactPanel } from "./Panels.jsx";
+import { NODES, SECTIONS, PROFILE } from "./content.js";
+import { toggleTheme, useTheme } from "./theme.js";
+
+const WORLD_NODES = [...NODES, ...SECTIONS];
+const PANELS = ["agents", "about", "contact"];
+const zoomBy = (factor) => window.dispatchEvent(new CustomEvent("world-zoom", { detail: { factor } }));
+
+function canWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch (e) {
+    return false;
+  }
+}
+
+function fromHash() {
+  const h = (window.location.hash || "").replace("#", "");
+  return {
+    panel: PANELS.includes(h) ? h : null,
+    node: NODES.some((n) => n.id === h) ? h : null,
+  };
+}
+
+export default function App() {
+  const theme = useTheme();
+  const [webgl] = useState(canWebGL);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const start = fromHash();
+  const [mode, setMode] = useState(!webgl || reduced ? "plain" : "world");
+  const [activeId, setActive] = useState(start.node);
+  const [panel, setPanel] = useState(start.panel);
+  const [demo, setDemo] = useState(null);
+  const [hint, setHint] = useState(true);
+  const active = NODES.find((n) => n.id === activeId);
+  const idx = NODES.findIndex((n) => n.id === activeId);
+
+  const step = useCallback((d) => {
+    setActive((cur) => {
+      const i = NODES.findIndex((n) => n.id === cur);
+      return NODES[(i + d + NODES.length) % NODES.length].id;
+    });
+  }, []);
+
+  const pick = useCallback((id) => {
+    const sec = SECTIONS.find((s) => s.id === id);
+    if (sec) {
+      setActive(null);
+      setPanel(sec.panel);
+    } else {
+      setActive(id);
+    }
+  }, []);
+
+  // shareable deep links: #trail, #agents, #about, #contact, #plain
+  useEffect(() => {
+    const h = mode === "plain" ? "plain" : panel || activeId || "";
+    try {
+      window.history.replaceState(null, "", h ? `#${h}` : window.location.pathname);
+    } catch (e) {
+      /* sandboxed preview: ignore */
+    }
+  }, [mode, panel, activeId]);
+
+  // hide the first-visit hint after the first interaction (or a while)
+  useEffect(() => {
+    if (activeId || panel) setHint(false);
+    const t = setTimeout(() => setHint(false), 14000);
+    return () => clearTimeout(t);
+  }, [activeId, panel]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      const typing = /input|textarea|select/i.test(e.target.tagName);
+      if (e.key === "Escape") {
+        setDemo(null);
+        if (panel) setPanel(null);
+        else setActive(null);
+      } else if (!typing && mode === "world" && !panel && !demo) {
+        if (e.key === "/") {
+          e.preventDefault();
+          window.dispatchEvent(new Event("focus-terminal"));
+        } else if (e.key === "ArrowRight") step(1);
+        else if (e.key === "ArrowLeft") step(-1);
+        else if (e.key === "+" || e.key === "=") zoomBy(0.85);
+        else if (e.key === "-" || e.key === "_") zoomBy(1.18);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [panel, demo, mode, step]);
+
+  if (mode === "plain") {
+    return <Plain canWorld={webgl} goWorld={() => setMode("world")} />;
+  }
+
+  const openPanel = (name) => {
+    setActive(null);
+    setPanel(name);
+  };
+
+  return (
+    <div className="stage">
+      <World nodes={WORLD_NODES} activeId={activeId} onPick={pick} onFail={() => setMode("plain")} />
+
+      <header className="topbar">
+        <span className="brand">andrew<span className="g">.</span>gomez</span>
+        <nav className="nav" aria-label="Main">
+          <button className={!panel ? "on" : ""} onClick={() => { setPanel(null); setActive(null); }}>Projects</button>
+          <button className={panel === "agents" ? "sec on" : "sec"} onClick={() => openPanel("agents")}>AI agents</button>
+          <button className={panel === "about" ? "sec on" : "sec"} onClick={() => openPanel("about")}>About</button>
+          <button className={panel === "contact" ? "sec on" : "sec"} onClick={() => openPanel("contact")}>Contact</button>
+          <a href={PROFILE.resume} target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+          <button className="theme-btn" onClick={toggleTheme} aria-label={`Switch color theme, currently ${theme.name}`}>◐<span className="theme-name"> {theme.name}</span></button>
+        </nav>
+      </header>
+
+      <div className="hero">
+        <div className="eyebrow">// full stack engineer</div>
+        <h1>{PROFILE.headline}</h1>
+        <p>{PROFILE.sub}</p>
+        <button className="cta" onClick={() => openPanel("agents")}>Meet my coding agents →</button>
+      </div>
+
+      {hint && !panel && (
+        <div className="hint" role="status">
+          Click a shape · scroll to zoom · <b>[ brackets ]</b> open sections · <kbd>/</kbd> to type · <kbd>←</kbd> <kbd>→</kbd> to browse
+        </div>
+      )}
+
+      <div className="dock">
+        <Terminal
+          activeId={activeId}
+          setActive={setActive}
+          openDemo={setDemo}
+          openAgents={() => openPanel("agents")}
+          openPanel={openPanel}
+        />
+        {active && (
+          <aside className="card" aria-label={`${active.label} details`}>
+            <div className="card-top">
+              <h2>{active.label}</h2>
+              <button className="x" onClick={() => setActive(null)} aria-label="Close project">×</button>
+            </div>
+            <div className="tagline">{active.tagline}</div>
+            <p>{active.description}</p>
+            <div className="tags">{active.stack.map((s) => <span key={s}>{s}</span>)}</div>
+            <div className="actions">
+              {active.demo && <button className="btn primary" onClick={() => setDemo(active.demo)}>Launch demo</button>}
+              {active.links.map(([l, h]) => (
+                <a key={l} className="btn" href={h} target="_blank" rel="noopener noreferrer">{l} ↗</a>
+              ))}
+            </div>
+            <div className="pager">
+              <button onClick={() => step(-1)} aria-label="Previous project">← prev</button>
+              <span>{idx + 1} / {NODES.length}</span>
+              <button onClick={() => step(1)} aria-label="Next project">next →</button>
+            </div>
+          </aside>
+        )}
+      </div>
+
+      {panel === "agents" && <AgentBay onClose={() => setPanel(null)} />}
+      {panel === "about" && <AboutPanel onClose={() => setPanel(null)} />}
+      {panel === "contact" && <ContactPanel onClose={() => setPanel(null)} />}
+
+      {demo && (
+        <div className="demo" role="dialog" aria-label="Live demo">
+          <div className="demo-bar">
+            <span>{demo}</span>
+            <span>
+              <a href={demo} target="_blank" rel="noopener noreferrer">open in new tab ↗</a>
+              <button onClick={() => setDemo(null)}>close (esc)</button>
+            </span>
+          </div>
+          <iframe src={demo} title="Live demo" />
+        </div>
+      )}
+    </div>
+  );
+}

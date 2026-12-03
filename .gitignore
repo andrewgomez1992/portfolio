@@ -1,1 +1,5 @@
 node_modules
+dist
+.preview.html
+.DS_Store
+.ssr-test.mjs
