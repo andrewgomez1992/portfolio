@@ -154,7 +154,7 @@ cite { display: block; margin-top: 8px; font: 13px var(--mono); color: var(--mut
 .overlay-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 28px; }
 .overlay-head h2 { margin: 0; font: 700 40px/1.05 var(--sans); letter-spacing: -0.03em; color: var(--fg-hi); }
 .overlay-head p { margin: 12px 0 0; color: var(--fg-3); max-width: 560px; line-height: 1.55; }
-.bots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.bots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
 .bot { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px 14px; background: var(--surf); border: 1px solid var(--line); border-radius: 14px; color: var(--fg); text-align: center; transition: border-color .15s, box-shadow .15s, transform .15s; }
 .bot:hover { border-color: var(--g-dim); transform: translateY(-2px); }
 .bot.on { border-color: var(--g); box-shadow: 0 0 0 1px var(--g), 0 0 28px rgba(var(--g-rgb), .18); }
@@ -202,6 +202,7 @@ input[type="range"] { width: 100%; accent-color: var(--g); min-height: 32px; mar
 .embedded-bay { padding-top: 8px; }
 @media (max-width: 860px) {
   .bots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bot:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
   .panel { grid-template-columns: minmax(0, 1fr); }
   .overlay-head h2 { font-size: 30px; }
 }

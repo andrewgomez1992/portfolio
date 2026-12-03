@@ -59,6 +59,18 @@ export function Bot({ id }) {
           <path d="M70 66 l10 10" stroke={g} strokeWidth="3" />
         </g>
       )}
+      {id === "tutor" && (
+        <g>
+          <path d="M42 98 L46 78 H74 L78 98 Z" {...common} />
+          <rect x="30" y="38" width="60" height="38" rx="12" {...common} />
+          <path d="M60 14 L94 28 L60 42 L26 28 Z" fill={g} />
+          <path d="M94 28 v14" stroke={g} strokeWidth="2.5" />
+          <circle cx="94" cy="45" r="3.5" fill={g} />
+          <circle cx="48" cy="58" r="5" {...eye} />
+          <circle cx="72" cy="58" r="5" {...eye} />
+          <path d="M52 67 Q60 72 68 67" fill="none" stroke={g} strokeWidth="2.5" strokeLinecap="round" />
+        </g>
+      )}
       {id === "ops" && (
         <g>
           <path d="M60 6 L72 28 H48 Z" fill={g} />

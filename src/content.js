@@ -184,6 +184,26 @@ export const AGENTS = [
     },
   },
   {
+    id: "tutor",
+    name: "Tutor",
+    role: "Explain & teach",
+    source: ".claude/agents/tutor.md",
+    blurb:
+      "A read-only subagent that explains how this code works in plain English, so I understand a part of the repo before I change it.",
+    steps: [
+      "Tools limited to Read, Grep and Glob. It never edits.",
+      "Opens with a plain-English summary, then walks through the flow with file names and line numbers.",
+      "Flags the design decisions a reviewer would ask about, and ends with three questions it leaves unanswered.",
+    ],
+    defaults: {
+      model: "balanced",
+      effort: 2,
+      perm: "plan",
+      tools: { read: true, search: true, edit: false, bash: false, web: false },
+      rules: { plan: false, small: false, tests: false, secrets: true },
+    },
+  },
+  {
     id: "ops",
     name: "Ops",
     role: "Pre-flight checks",
