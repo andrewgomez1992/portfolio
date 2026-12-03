@@ -11,7 +11,7 @@ export default function Terminal({ activeId, setActive, openDemo, openAgents, op
   const [value, setValue] = useState("");
   const [history, setHistory] = useState([]);
   const [hIdx, setHIdx] = useState(-1);
-  const [open, setOpen] = useState(() => window.innerWidth > 720);
+  const [open, setOpen] = useState(false);
   const bodyRef = useRef(null);
   const inputRef = useRef(null);
   const active = NODES.find((n) => n.id === activeId);
