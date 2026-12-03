@@ -18,8 +18,10 @@ When invoked:
 5. Use one analogy where it genuinely helps. Skip it if it would not.
 6. Flag the 2 to 3 design decisions a reviewer would ask about, and why they were made.
    If a decision looks questionable, say so.
-7. End with 3 short questions that test understanding. Do not give the answers. Only answer
-   them if I ask.
+7. Always finish with a section titled "Check yourself" containing exactly three short
+   questions that test understanding of what you just explained. Never include the answers,
+   hints or a recap, and write nothing after that section. Never skip it, even for a short
+   explanation. Only answer the questions if I ask in a follow-up message.
 
 If something is unclear or missing from the code, say so plainly instead of guessing.
 
