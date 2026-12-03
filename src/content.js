@@ -8,12 +8,13 @@ export const PROFILE = {
   github: "https://github.com/andrewgomez1992",
   resume: "/Andrew_Gomez_Resume.pdf",
   bio: "Full stack engineer with four years shipping production features on a SaaS platform with 50,000+ users. I like owning a feature from the database to the pixel, and I care about clean, tested code that is easy for the next engineer to pick up.",
-  learning:"Currently learning: building with Claude Code subagents and Three.js. This site is my practice project for both.",
+  learning:
+    "Currently learning: building with Claude Code subagents and Three.js. This site is my practice project for both.",
   formAction: "https://getform.io/f/407b4886-1beb-4682-84ad-41ddf78303a0",
 };
 
 export const STACK = [
-  ["languages", "TypeScript, JavaScript, SQL"],
+  ["languages", "JavaScript, TypeScript, SQL"],
   ["frontend", "React, Redux"],
   ["backend", "Node.js, NestJS, Express, microservices"],
   ["data", "MySQL, MongoDB, Redis, SQLite"],
@@ -47,9 +48,20 @@ export const NODES = [
     pos: [2.2, -0.8, 7.0],
     description:
       "A hands-free voice assistant that writes inspection reports for water-damage crews. Two interchangeable engines: live speech-to-speech over WebRTC, and a cheaper step-by-step wizard on AWS Polly. The OpenAI key never reaches the phone: the server mints short-lived credentials, and every session has a hard time cap.",
-    stack: ["React", "Vite", "Node.js", "Express", "WebRTC", "OpenAI Realtime", "AWS Polly"],
+    stack: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "WebRTC",
+      "OpenAI Realtime",
+      "AWS Polly",
+    ],
     links: [
-      ["How it works", "https://github.com/andrewgomez1992/fieldvoice#two-engines-one-report"],
+      [
+        "How it works",
+        "https://github.com/andrewgomez1992/fieldvoice#two-engines-one-report",
+      ],
       ["Code", "https://github.com/andrewgomez1992/fieldvoice"],
     ],
   },
@@ -116,7 +128,8 @@ export const AGENTS = [
     name: "Scout",
     role: "Explore & research",
     source: ".claude/agents/scout.md",
-    blurb: "A read-only subagent that maps the codebase and answers “where does this happen?” before anything gets touched.",
+    blurb:
+      "A read-only subagent that maps the codebase and answers “where does this happen?” before anything gets touched.",
     steps: [
       "Tools limited to Read, Grep and Glob. It cannot edit.",
       "Reports back with file paths and line numbers.",
@@ -135,7 +148,8 @@ export const AGENTS = [
     name: "Builder",
     role: "Implement the plan",
     source: "main Claude Code session",
-    blurb: "The main session: plan first, then small diffs that I read before they land.",
+    blurb:
+      "The main session: plan first, then small diffs that I read before they land.",
     steps: [
       "Plans first for anything that touches more than one file, per CLAUDE.md.",
       "Keeps diffs small and focused, guided by CLAUDE.md.",
@@ -154,7 +168,8 @@ export const AGENTS = [
     name: "Reviewer",
     role: "Second pair of eyes",
     source: ".claude/agents/reviewer.md",
-    blurb: "A read-only subagent on Opus that reads the diff cold and reports bugs, risks and misleading copy.",
+    blurb:
+      "A read-only subagent on Opus that reads the diff cold and reports bugs, risks and misleading copy.",
     steps: [
       "Tools limited to Read, Grep and Glob. It never edits.",
       "Checks accessibility, no-WebGL fallback and honest copy.",
@@ -173,7 +188,8 @@ export const AGENTS = [
     name: "Ops",
     role: "Pre-flight checks",
     source: ".claude/skills/check/SKILL.md",
-    blurb: "The /check skill: runs the build, summarizes the diff and flags risks before I commit.",
+    blurb:
+      "The /check skill: runs the build, summarizes the diff and flags risks before I commit.",
     steps: [
       "Only I can invoke it (/check).",
       "Pre-approved to run the build, git status and git diff without asking.",
@@ -192,7 +208,33 @@ export const AGENTS = [
 // Sections open panels instead of flying to a project. Those with inScene: false are
 // not drawn in the 3D world but still work from the nav, chip strip, terminal and hash links.
 export const SECTIONS = [
-  { id: "s-agents", label: "agents", chip: "AI agents", panel: "agents", kind: "ring", section: true, pos: [3.8, -1.6, 3.4] },
-  { id: "s-about", inScene: false, label: "about", chip: "About", panel: "about", kind: "disc", section: true, pos: [-3.7, -1.4, -0.4] },
-  { id: "s-contact", inScene: false, label: "contact", chip: "Contact", panel: "contact", kind: "beacon", section: true, pos: [0.6, -1.8, -4.3] },
+  {
+    id: "s-agents",
+    label: "agents",
+    chip: "AI agents",
+    panel: "agents",
+    kind: "ring",
+    section: true,
+    pos: [3.8, -1.6, 3.4],
+  },
+  {
+    id: "s-about",
+    inScene: false,
+    label: "about",
+    chip: "About",
+    panel: "about",
+    kind: "disc",
+    section: true,
+    pos: [-3.7, -1.4, -0.4],
+  },
+  {
+    id: "s-contact",
+    inScene: false,
+    label: "contact",
+    chip: "Contact",
+    panel: "contact",
+    kind: "beacon",
+    section: true,
+    pos: [0.6, -1.8, -4.3],
+  },
 ];
