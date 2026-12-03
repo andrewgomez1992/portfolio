@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { Component, lazy, Suspense, useCallback, useEffect, useState } from "react";
 import Terminal from "./Terminal.jsx";
 import Plain from "./Plain.jsx";
 import AgentBay from "./Agents.jsx";
@@ -8,6 +8,21 @@ import { toggleTheme, useTheme } from "./theme.js";
 
 // Three.js is only fetched when the 3D world is shown, so the plain site stays light.
 const World = lazy(() => import("./World.jsx"));
+
+// If the World chunk fails to load (offline, stale deploy) or the scene throws,
+// hand control back to the plain site instead of leaving a blank stage.
+class WorldBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onFail();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 const WORLD_NODES = [...NODES, ...SECTIONS];
 const PANELS = ["agents", "about", "contact"];
@@ -109,9 +124,11 @@ export default function App() {
 
   return (
     <div className="stage">
-      <Suspense fallback={null}>
-        <World nodes={WORLD_NODES} activeId={activeId} onPick={pick} onFail={() => setMode("plain")} />
-      </Suspense>
+      <WorldBoundary onFail={() => setMode("plain")}>
+        <Suspense fallback={null}>
+          <World nodes={WORLD_NODES} activeId={activeId} onPick={pick} onFail={() => setMode("plain")} />
+        </Suspense>
+      </WorldBoundary>
 
       <header className="topbar">
         <span className="brand">andrew<span className="g">.</span>gomez</span>
