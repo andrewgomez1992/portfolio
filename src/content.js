@@ -3,7 +3,7 @@
 export const PROFILE = {
   name: "Andrew Gomez",
   headline: "I build things end to end.",
-  sub: "Four years shipping React and Node.js for a platform with 50,000+ users. Billing and checkout at Thryv; voice AI and open-source packages on my own.",
+  sub: "Four years shipping React and Node.js for a platform with 50,000+ users. Currently open to new roles.",
   linkedin: "https://www.linkedin.com/in/andrewgomez1992/",
   github: "https://github.com/andrewgomez1992",
   resume: "/Andrew_Gomez_Resume.pdf",
