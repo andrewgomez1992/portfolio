@@ -101,7 +101,8 @@ export const TESTIMONIAL = {
 // ---------------------------------------------------------------------------
 // Coding agents. Each entry maps to something real in this repo's .claude/ folder
 // (or to the main Claude Code session). Keep this in sync with those files, and
-// only list what you actually use. The defaults mirror the real configuration.
+// only list what you actually use. Tools, and the model where a file sets one, mirror
+// the real files. Effort, permission mode and guardrail toggles are illustrative.
 // ---------------------------------------------------------------------------
 export const AGENTS = [
   {
@@ -130,8 +131,8 @@ export const AGENTS = [
     source: "main Claude Code session",
     blurb: "The main session: plan first, then small diffs that I read before they land.",
     steps: [
-      "Starts in plan mode. I push back before any edit.",
-      "Works in small slices, guided by CLAUDE.md.",
+      "Plans first for anything that touches more than one file, per CLAUDE.md.",
+      "Keeps diffs small and focused, guided by CLAUDE.md.",
       "Runs the build before it says it is done.",
     ],
     defaults: {
@@ -139,7 +140,7 @@ export const AGENTS = [
       effort: 3,
       perm: "ask",
       tools: { read: true, search: true, edit: true, bash: true, web: false },
-      rules: { plan: true, small: true, tests: true, secrets: true },
+      rules: { plan: true, small: true, tests: false, secrets: true },
     },
   },
   {
@@ -147,7 +148,7 @@ export const AGENTS = [
     name: "Reviewer",
     role: "Second pair of eyes",
     source: ".claude/agents/reviewer.md",
-    blurb: "A read-only subagent on the strongest model that reads the diff cold and reports bugs, risks and misleading copy.",
+    blurb: "A read-only subagent on Opus that reads the diff cold and reports bugs, risks and misleading copy.",
     steps: [
       "Tools limited to Read, Grep and Glob. It never edits.",
       "Checks accessibility, no-WebGL fallback and honest copy.",
@@ -169,7 +170,7 @@ export const AGENTS = [
     blurb: "The /ship skill: runs the build, summarizes the diff and flags risks before I commit.",
     steps: [
       "Only I can invoke it (/ship).",
-      "Allowed to run the build, git status and git diff, nothing else.",
+      "Pre-approved to run the build, git status and git diff without asking.",
       "Never commits or pushes.",
     ],
     defaults: {
@@ -177,7 +178,7 @@ export const AGENTS = [
       effort: 2,
       perm: "ask",
       tools: { read: true, search: true, edit: false, bash: true, web: false },
-      rules: { plan: false, small: true, tests: true, secrets: true },
+      rules: { plan: false, small: false, tests: false, secrets: true },
     },
   },
 ];

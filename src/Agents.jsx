@@ -179,7 +179,7 @@ export default function AgentBay({ embedded = false, onClose }) {
         <div className="panel-col">
           <h3 className="panel-title">{agent.name} <span>settings</span></h3>
           <p className="panel-blurb">{agent.blurb}</p>
-          <p className="source">defined in <code>{agent.source}</code></p>
+          <p className="source">defined in <code>{agent.source}</code>. Only its tools and model (where it sets one) are real. Effort, permissions and guardrails are for the simulator.</p>
           <ol className="steps">
             {agent.steps.map((s) => <li key={s}>{s}</li>)}
           </ol>
