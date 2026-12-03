@@ -23,7 +23,7 @@ Personal portfolio for Andrew Gomez, full stack engineer. A 3D terminal "world" 
 - Do not claim anything on the site that is not true. Agent copy in `src/content.js` must match the real files in `.claude/`.
 
 ## Never
-- Read or print `.env` files or secrets (also blocked in `.claude/settings.json`).
+- Read or print `.env` files or secrets (`.claude/settings.json` only blocks the Read tool on them, so do not reach them through the shell either).
 - Edit `legacy/`, `public/Andrew_Gomez_Resume.pdf` or the analytics snippets.
 - Push, deploy or force-push without being asked.
 
