@@ -263,7 +263,7 @@ export default function AgentBay({ embedded = false, onClose }) {
           <div>
             <div className="eyebrow">// agent bay</div>
             <h2>How I work with coding agents</h2>
-            <p>Pick a bot. Tune it like you would in any agent app. Run the same task and see how the settings change what happens.</p>
+            <p>We all work with AI now. This is how I'd go about it. Pick an agent, tune its settings, and run the same task to see what changes.</p>
           </div>
           <button className="x" onClick={onClose} aria-label="Close agent bay">×</button>
         </div>

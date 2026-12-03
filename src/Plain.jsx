@@ -46,7 +46,7 @@ export default function Plain({ goWorld, canWorld }) {
 
         <section id="agents" className="plain-sec">
           <h2>How I work with coding agents</h2>
-          <p>Pick a bot, tune its settings, and run the same sample task to see how the settings change the outcome.</p>
+          <p>We all work with AI now. This is how I'd go about it. Pick an agent, tune its settings, and run the same task to see what changes.</p>
           <div className="embedded-bay"><AgentBay embedded /></div>
         </section>
 
