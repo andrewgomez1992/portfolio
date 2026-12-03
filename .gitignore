@@ -1,1 +1,7 @@
 node_modules
+dist
+.preview.html
+.DS_Store
+.ssr-test.mjs
+.env*
+.claude/settings.local.json
