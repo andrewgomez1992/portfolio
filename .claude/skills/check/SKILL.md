@@ -1,5 +1,5 @@
 ---
-name: ship
+name: check
 description: Pre-flight check before committing portfolio changes. Runs the build and summarizes the diff with risks.
 allowed-tools: Bash(npm run build) Bash(git status *) Bash(git diff *)
 disable-model-invocation: true

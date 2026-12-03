@@ -166,10 +166,10 @@ export const AGENTS = [
     id: "ops",
     name: "Ops",
     role: "Pre-flight checks",
-    source: ".claude/skills/ship/SKILL.md",
-    blurb: "The /ship skill: runs the build, summarizes the diff and flags risks before I commit.",
+    source: ".claude/skills/check/SKILL.md",
+    blurb: "The /check skill: runs the build, summarizes the diff and flags risks before I commit.",
     steps: [
-      "Only I can invoke it (/ship).",
+      "Only I can invoke it (/check).",
       "Pre-approved to run the build, git status and git diff without asking.",
       "Never commits or pushes.",
     ],
