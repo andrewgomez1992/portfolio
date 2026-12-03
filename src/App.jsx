@@ -146,7 +146,10 @@ export default function App() {
         <div className="eyebrow">// full stack engineer</div>
         <h1>{PROFILE.headline}</h1>
         <p>{PROFILE.sub}</p>
-        <button className="cta" onClick={() => openPanel("agents")}>Meet my coding agents →</button>
+        <button className="cta" aria-label="Meet my coding agents" onClick={() => openPanel("agents")}>
+          <span className="cta-full">Meet my coding agents →</span>
+          <span className="cta-short" aria-hidden="true">✦ AI</span>
+        </button>
       </div>
 
       {hint && !panel && (

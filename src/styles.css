@@ -217,6 +217,7 @@ input[type="range"] { width: 100%; accent-color: var(--g); min-height: 32px; mar
 .topbar { z-index: 9; }
 .cta { pointer-events: auto; margin-top: 22px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--g); color: var(--on-g); font: 700 14px var(--sans); }
 .cta:hover { opacity: .9; }
+.cta-short { display: none; }
 .hint { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); z-index: 4; padding: 8px 14px; border: 1px solid var(--g-dim); border-radius: 999px; background: rgba(var(--bg-rgb), .8); font: 12px var(--mono); color: var(--mut); white-space: nowrap; }
 kbd { font: inherit; padding: 1px 6px; border: 1px solid var(--g-dim); border-radius: 4px; color: var(--g); }
 .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--mut); }
@@ -245,4 +246,12 @@ kbd { font: inherit; padding: 1px 6px; border: 1px solid var(--g-dim); border-ra
   .nav > a, .nav > button { flex: none; white-space: nowrap; padding: 0 10px; }
   .theme-name { display: none; }
   .hero { top: 72px; }
+  /* hero text sits above the 3D scene; node labels render behind it */
+  .world, .node-label { z-index: 0; }
+  .hero { z-index: 2; }
+  .hero p { font-size: 13.5px; line-height: 1.5; max-width: 340px; }
+  /* compact "✦ AI" pill; the full label stays on desktop */
+  .cta { margin-top: 14px; padding: 0 18px; min-width: 44px; justify-content: center; display: inline-flex; align-items: center; }
+  .cta-full { display: none; }
+  .cta-short { display: inline; }
 }

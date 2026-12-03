@@ -148,6 +148,9 @@ export default function World({ nodes, activeId, onPick, onFail }) {
       const h = el.clientHeight || window.innerHeight;
       renderer.setSize(w, h);
       camera.aspect = w / h;
+      // On phones, slide the projected scene down so the shapes sit below the hero text.
+      if (w <= 720) camera.setViewOffset(w, h, 0, -Math.round(h * 0.14), w, h);
+      else camera.clearViewOffset();
       camera.updateProjectionMatrix();
     };
     resize();
