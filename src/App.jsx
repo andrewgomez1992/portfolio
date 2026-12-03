@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
-import World from "./World.jsx";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import Terminal from "./Terminal.jsx";
 import Plain from "./Plain.jsx";
 import AgentBay from "./Agents.jsx";
 import { AboutPanel, ContactPanel } from "./Panels.jsx";
 import { NODES, SECTIONS, PROFILE } from "./content.js";
 import { toggleTheme, useTheme } from "./theme.js";
+
+// Three.js is only fetched when the 3D world is shown, so the plain site stays light.
+const World = lazy(() => import("./World.jsx"));
 
 const WORLD_NODES = [...NODES, ...SECTIONS];
 const PANELS = ["agents", "about", "contact"];
@@ -107,7 +109,9 @@ export default function App() {
 
   return (
     <div className="stage">
-      <World nodes={WORLD_NODES} activeId={activeId} onPick={pick} onFail={() => setMode("plain")} />
+      <Suspense fallback={null}>
+        <World nodes={WORLD_NODES} activeId={activeId} onPick={pick} onFail={() => setMode("plain")} />
+      </Suspense>
 
       <header className="topbar">
         <span className="brand">andrew<span className="g">.</span>gomez</span>
