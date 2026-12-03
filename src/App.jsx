@@ -149,7 +149,7 @@ export default function App() {
   };
 
   return (
-    <div className="stage">
+    <div className={active || panel ? "stage has-open" : "stage"}>
       <WorldBoundary onFail={() => setMode("plain")}>
         <Suspense fallback={null}>
           <World nodes={WORLD_NODES} activeId={activeId} onPick={pick} onFail={() => setMode("plain")} />

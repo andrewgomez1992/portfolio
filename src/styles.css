@@ -272,3 +272,13 @@ kbd { font: inherit; padding: 1px 6px; border: 1px solid var(--g-dim); border-ra
   .strip-chip.on { background: var(--g); border-color: var(--g); color: var(--on-g); font-weight: 700; }
   .card { touch-action: pan-y; }
 }
+
+/* ---------- mobile: calmer layout while something is open ---------- */
+@media (max-width: 720px) {
+  /* the open card or panel replaces the hero block */
+  .stage.has-open .hero { display: none; }
+  /* minimized terminal is just its bar; the chip strip is the main navigation */
+  .terminal.min .chips { display: none; }
+  .terminal.min .term-bar { border-bottom: 0; }
+  .term-toggle { min-height: 44px; padding: 0 14px; }
+}

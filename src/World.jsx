@@ -148,10 +148,24 @@ export default function World({ nodes, activeId, onPick, onFail }) {
       const h = el.clientHeight || window.innerHeight;
       renderer.setSize(w, h);
       camera.aspect = w / h;
-      // On phones, slide the projected scene down so the shapes sit below the hero text.
-      if (w <= 720) camera.setViewOffset(w, h, 0, -Math.round(h * 0.14), w, h);
-      else camera.clearViewOffset();
+      applyViewOffset(true);
       camera.updateProjectionMatrix();
+    };
+    // On phones the scene sits lower, below the hero text, when nothing is open. While a
+    // node is open the offset eases back to 0 so the node and its label stay in frame.
+    let viewY = 0;
+    const applyViewOffset = (snap) => {
+      const w = el.clientWidth;
+      const h = el.clientHeight || window.innerHeight;
+      if (w > 720) {
+        if (camera.view?.enabled) camera.clearViewOffset();
+        viewY = 0;
+        return;
+      }
+      const target = (live.current.activeId ? 0 : -0.14) * h;
+      viewY = snap ? target : viewY + (target - viewY) * 0.12;
+      if (Math.abs(target - viewY) < 0.5) viewY = target;
+      camera.setViewOffset(w, h, 0, Math.round(viewY), w, h);
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -265,6 +279,10 @@ export default function World({ nodes, activeId, onPick, onFail }) {
       camera.position.lerp(desiredPos, k);
       look.lerp(desiredLook, k);
       camera.lookAt(look);
+      if (el.clientWidth <= 720) {
+        applyViewOffset(false);
+        camera.updateProjectionMatrix();
+      }
 
       hub.rotation.y += dt * 0.4;
       hubInner.rotation.x -= dt * 0.8;
