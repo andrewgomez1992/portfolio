@@ -67,6 +67,7 @@ This repo is set up for work with [Claude Code](https://claude.com/claude-code).
 - **`.claude/settings.json`**: denies the Read tool on `.env`, `.env.*` and `secrets/**`. It only covers that tool, not shell commands.
 - **`.claude/agents/scout.md`**: a read-only subagent for exploring the code. Its tools are Read, Grep and Glob, its model is Sonnet, and it reports file paths with line numbers and ends with a short plan.
 - **`.claude/agents/reviewer.md`**: a read-only subagent for reviewing changes. Its tools are Read, Grep and Glob, its model is Opus, with high effort. It reports problems with file and line, and checks accessibility, behaviour without WebGL or with reduced motion, whether the site copy is true, and that there are no secrets, no new heavy dependencies and no edits to `legacy/`.
+- **`.claude/agents/tutor.md`**: a read-only subagent for explaining code. Its tools are Read, Grep and Glob, and it gives a plain-English summary, walks through the flow with file names and line numbers, flags the design decisions a reviewer would ask about, and ends with three questions without answers.
 - **`.claude/skills/check/SKILL.md`**: the `/check` skill, which only the user can invoke. It runs `npm run build` and stops if that fails. Then it runs `git status` and `git diff HEAD` and gives a short summary of the changes, any risks, and a suggested one-line commit message. It does not commit or push.
 
 `.claude/settings.local.json`, if present, is git-ignored.
